@@ -1,0 +1,109 @@
+{% extends "sigaj/base_sigaj.html" %}
+
+{% block title %}Chambre de signature — SIGAJ{% endblock %}
+
+{% block sigaj_content %}
+
+<div class="mb-6">
+    <h1 class="text-2xl sm:text-3xl font-bold text-brand mb-1">Chambre de signature</h1>
+    <p class="text-slate-600">File d'attente triée par urgence — vérifiez la minute avant de la sceller.</p>
+</div>
+
+<div class="grid lg:grid-cols-[320px_1fr] gap-6">
+
+    <div class="space-y-2">
+        <p class="section-label mb-1">File d'attente ({{ file_attente|length }})</p>
+        {% for entry in file_attente %}
+        <a href="{% url 'sigaj:juge_chambre_signature' %}?dossier={{ entry.jugement.dossier.case_uuid }}"
+           class="block card p-3 {% if selection.jugement.pk == entry.jugement.pk %}ring-2 ring-accent-blue{% endif %}">
+            {% if entry.urgent %}
+            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold bg-red-100 text-red-700 mb-1">
+                <i data-lucide="alert-triangle" class="w-3 h-3"></i> Urgent — délai détention
+            </span>
+            {% else %}
+            <span class="inline-flex px-2 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-500 mb-1">Normal</span>
+            {% endif %}
+            <p class="font-medium text-slate-800 text-sm">{{ entry.jugement.dossier.numero_rmp|default:entry.jugement.dossier.case_uuid }}</p>
+            <p class="text-xs text-slate-500">{{ entry.jugement.dossier.defendant }}</p>
+            <p class="text-xs text-slate-400 mt-1">Greffier : {{ entry.jugement.enregistre_par }}</p>
+        </a>
+        {% empty %}
+        <p class="text-slate-500 text-sm">Aucune minute en attente de scellement.</p>
+        {% endfor %}
+    </div>
+
+    <div>
+        {% if selection %}
+        {% with jugement=selection.jugement dossier=selection.jugement.dossier %}
+        <div class="card p-6">
+            {% if selection.urgent %}
+            <p class="alert-restricted mb-4">
+                <i data-lucide="alert-triangle" class="w-3.5 h-3.5 shrink-0"></i>
+                Détention préventive proche du seuil critique — traitez cet acte en priorité pour
+                éviter une irrégularité de procédure (voir le détail dans le dossier).
+            </p>
+            {% endif %}
+
+            <p class="text-xs uppercase tracking-wider text-slate-400 font-mono mb-1">
+                {{ dossier.numero_rmp|default:dossier.case_uuid }}
+            </p>
+            <h2 class="text-xl font-bold text-slate-800 mb-1">{{ dossier.defendant }}</h2>
+            <p class="text-xs text-slate-400 mb-4">NIN {{ dossier.defendant.nin }}</p>
+
+            {% if jugement.get_qualification_code_display %}
+            <p class="section-label mb-1">Qualification pénale</p>
+            <p class="text-sm font-semibold text-slate-800 mb-4">{{ jugement.get_qualification_code_display }}</p>
+            {% endif %}
+
+            <p class="section-label mb-1">Dispositif (minute du greffe)</p>
+            <p class="text-sm text-slate-700 whitespace-pre-line mb-4">{{ jugement.dispositif }}</p>
+
+            {% if jugement.peine_prononcee %}
+            <p class="section-label mb-1">Peine retenue</p>
+            <p class="text-2xl font-bold text-brand mb-4">⚖️ {{ jugement.peine_prononcee }}</p>
+            {% endif %}
+
+            <div class="border-t border-slate-200 pt-4 mt-2">
+                <p class="section-label mb-2">État des signatures</p>
+                <p class="text-sm text-green-700 flex items-center gap-2 mb-1">
+                    <i data-lucide="check-circle" class="w-4 h-4"></i>
+                    Greffier {{ jugement.enregistre_par }} — minute rédigée le {{ jugement.date_creation|date:"d/m/Y à H:i" }}
+                </p>
+                <p class="text-sm text-orange-600 flex items-center gap-2">
+                    <i data-lucide="clock" class="w-4 h-4"></i>
+                    Vous (juge) — en attente de votre validation biométrique
+                </p>
+            </div>
+
+            <a href="{% url 'sigaj:jugement_seal' case_uuid=dossier.case_uuid %}"
+               class="btn btn--secondary w-full mt-6 flex items-center justify-center gap-2 text-base py-3">
+                <i data-lucide="fingerprint" class="w-5 h-5"></i> Apposer votre empreinte pour sceller l'acte
+            </a>
+        </div>
+        {% endwith %}
+        {% else %}
+        <div class="card p-6 text-center text-slate-500">
+            Aucune minute sélectionnée — la file d'attente est vide.
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<div class="card p-5 mt-8">
+    <h2 class="section-label mb-4">Historique des empreintes (jugements scellés par vous)</h2>
+    {% for jugement in jugements_scelles %}
+    <div class="border-b border-slate-100 last:border-0 py-3">
+        <div class="flex items-start justify-between gap-3">
+            <p class="font-medium text-slate-800">{{ jugement.dossier.defendant }}</p>
+            <span class="text-xs text-slate-400 shrink-0">{{ jugement.date_scellement|date:"d/m/Y H:i" }}</span>
+        </div>
+        <p class="text-xs text-slate-400 font-mono truncate mt-1" title="{{ jugement.signature_hash }}">
+            Signature : {{ jugement.signature_hash|truncatechars:32 }}
+        </p>
+    </div>
+    {% empty %}
+    <p class="text-slate-500 text-sm">Aucun jugement scellé pour le moment.</p>
+    {% endfor %}
+</div>
+
+{% endblock %}

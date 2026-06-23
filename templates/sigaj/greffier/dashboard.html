@@ -1,0 +1,60 @@
+{% extends "sigaj/base_sigaj.html" %}
+
+{% block title %}Tableau de bord greffier — SIGAJ{% endblock %}
+
+{% block sigaj_content %}
+
+<div class="mb-6">
+    <h1 class="text-2xl sm:text-3xl font-bold text-brand mb-1">Tableau de bord</h1>
+    <p class="text-slate-600">
+        {{ request.user.personnel.nom_complet }} — {{ request.user.personnel.get_role_display }} ·
+        {{ request.user.personnel.institution.nom }}
+    </p>
+</div>
+
+<div class="grid sm:grid-cols-3 gap-4 mb-8">
+    <a href="{% url 'sigaj:greffier_salle_audition' %}" class="card card--interactive p-5 block">
+        <p class="section-label mb-1">À documenter</p>
+        <p class="text-3xl font-bold text-brand">{{ nb_a_documenter }}</p>
+        <p class="text-xs text-slate-400 mt-1">Dossiers en instruction sans minute rédigée</p>
+    </a>
+    <a href="{% url 'sigaj:greffier_coffre_signatures' %}" class="card card--interactive p-5 block">
+        <p class="section-label mb-1">En attente de scellement</p>
+        <p class="text-3xl font-bold text-brand">{{ nb_en_attente_scellement }}</p>
+        <p class="text-xs text-slate-400 mt-1">Minutes rédigées, en attente du magistrat</p>
+    </a>
+    <a href="{% url 'sigaj:greffier_coffre_signatures' %}" class="card card--interactive p-5 block">
+        <p class="section-label mb-1">Actes scellés</p>
+        <p class="text-3xl font-bold text-brand">{{ nb_actes_scelles }}</p>
+        <p class="text-xs text-slate-400 mt-1">Co-signés avec un magistrat</p>
+    </a>
+</div>
+
+{% if nb_en_attente_scellement %}
+<p class="alert-restricted mb-6">
+    <i data-lucide="alert-triangle" class="w-3.5 h-3.5 shrink-0"></i>
+    {{ nb_en_attente_scellement }} minute{{ nb_en_attente_scellement|pluralize }} en attente d'une signature
+    biométrique du magistrat —
+    <a href="{% url 'sigaj:greffier_coffre_signatures' %}" class="underline font-medium">voir le coffre-fort des signatures</a>.
+</p>
+{% endif %}
+
+<div class="card p-5">
+    <h2 class="section-label mb-4">Dernières actions (Mon Registre)</h2>
+    {% for entree in dernieres_actions %}
+    <div class="border-b border-slate-100 last:border-0 py-2 flex items-start justify-between gap-3 text-sm">
+        <div>
+            <span class="font-medium text-slate-700">{{ entree.get_action_display }}</span>
+            {% if entree.motif %}<span class="text-slate-500"> — {{ entree.motif }}</span>{% endif %}
+        </div>
+        <span class="text-xs text-slate-400 shrink-0">{{ entree.horodatage }}</span>
+    </div>
+    {% empty %}
+    <p class="text-slate-500 text-sm">Aucune action enregistrée pour le moment.</p>
+    {% endfor %}
+    <a href="{% url 'sigaj:greffier_mon_registre' %}" class="link-back mt-3 inline-flex">
+        Voir mon registre complet <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+    </a>
+</div>
+
+{% endblock %}

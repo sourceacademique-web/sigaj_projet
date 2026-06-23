@@ -1,0 +1,40 @@
+{% extends "sigaj/base_sigaj.html" %}
+
+{% block title %}Cabinet de délibéré — SIGAJ{% endblock %}
+
+{% block sigaj_content %}
+
+<div class="mb-6">
+    <h1 class="text-2xl sm:text-3xl font-bold text-brand mb-1">Cabinet de délibéré</h1>
+    <p class="text-slate-600">
+        Minutes rédigées par le greffier, en attente de votre relecture avant scellement.
+        Chaque dossier ouvre la vue complète (pièces, mandats, chronologie, alertes de procédure).
+    </p>
+</div>
+
+<div class="card p-5">
+    {% for jugement in deliberes %}
+    <a href="{% url 'sigaj:dossier_detail' case_uuid=jugement.dossier.case_uuid %}"
+       class="card card--interactive block p-4 mb-3 last:mb-0">
+        <div class="flex items-start justify-between gap-3">
+            <div>
+                <p class="font-medium text-slate-800 mb-1">{{ jugement.dossier.defendant }}</p>
+                <p class="text-xs text-slate-400">
+                    {{ jugement.dossier.numero_rmp|default:jugement.dossier.case_uuid }} ·
+                    minute rédigée par {{ jugement.enregistre_par }} le {{ jugement.date_creation|date:"d/m/Y" }}
+                </p>
+                {% if jugement.get_qualification_code_display %}
+                <p class="text-xs text-slate-500 mt-1">{{ jugement.get_qualification_code_display }}</p>
+                {% endif %}
+            </div>
+            <span class="shrink-0 inline-flex px-2 py-0.5 rounded-full text-xs font-semibold bg-yellow-100 text-yellow-800">
+                Brouillon
+            </span>
+        </div>
+    </a>
+    {% empty %}
+    <p class="text-slate-500 text-sm">Aucun délibéré en attente — toutes les minutes reçues ont été scellées.</p>
+    {% endfor %}
+</div>
+
+{% endblock %}

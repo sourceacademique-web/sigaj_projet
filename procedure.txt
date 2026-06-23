@@ -1,0 +1,134 @@
+Pour comprendre comment se déroule une enquête criminelle en République Démocratique du Congo, de l'interception sur la voie publique jusqu'à la condamnation définitive, voici la cartographie des profils utilisateurs créés sur la plateforme SUJC, suivie du déroulement chronologique de la procédure légale.
+
+---
+
+## 👤 1. Création des Profils Utilisateurs (Qui fait quoi & Pourquoi)
+
+### 👮 Profil 1 : L'Agent de Roulage
+
+* 
+**Identifiant système :** `psr_mavinga` 
+
+
+* 
+**Type d'agent :** Agent de Police Judiciaire (APJ) de la Police Spéciale de Roulage.
+
+
+* 
+**Ce qu'il fait (Quoi) :** Il effectue les contrôles de routine des pièces de bord, vérifie l'acquittement des vignettes et saisit les contraventions routières.
+
+
+* 
+**Pourquoi ce droit :** Son accès est restreint par le principe du "Droit au besoin". Il a besoin de voir la couche fiscale pour maximiser les recettes de l'État, mais la loi lui interdit l'accès aux condamnations pénales et à la filiation privée afin d'éviter le profilage abusif. Il sert de premier filtre d'interception sur le terrain si un véhicule ou un individu est signalé.
+
+
+
+### 🕵️ Profil 2 : L'Officier de Police Judiciaire
+
+* 
+**Identifiant système :** `opj_mwamba` 
+
+
+* 
+**Type d'agent :** OPJ à compétence générale rattaché au commissariat territorial de la PNC.
+
+
+* 
+**Ce qu'il fait (Quoi) :** Il procède à la constatation des crimes, préserve les indices, mène les auditions préliminaires, gère les gardes à vue et rédige les procès-verbaux (PV).
+
+
+* 
+**Pourquoi ce droit :** Il dispose d'une "Lecture Étendue" pour consulter l'historique des arrestations et les avis de recherche nationaux nécessaires à son enquête. Il possède des droits d'écriture pour consigner les PV, mais le système lui interdit d'effacer ou de modifier un antécédent pour garantir l'intégrité du fichier criminel.
+
+
+
+### 👨‍⚖️ Profil 3 : Le Magistrat du Parquet
+
+* 
+**Identifiant système :** `mag_ilunga` 
+
+
+* 
+**Type d'agent :** Procureur de la République / Substitut instructeur au Parquet.
+
+
+* 
+**Ce qu'il fait (Quoi) :** Il dirige l'instruction pré-juridictionnelle, décide de l'opportunité des poursuites, émet les mandats de justice et valide les charges pénales.
+
+
+* 
+**Pourquoi ce droit :** En tant que maître de l'action publique, il a une "Lecture Totale" sur les 4 couches du profil du citoyen (Identité, Judiciaire, Fiscal, Audit). Il est le seul utilisateur légalement habilité à restreindre les libertés individuelles en émettant ou révoquant des mandats d'arrêt ou d'amener.
+
+
+
+### 📜 Profil 4 : Le Greffier du Tribunal
+
+* 
+**Identifiant système :** `clerk_mukania` 
+
+
+* 
+**Type d'agent :** Greffier assermenté du Tribunal de Grande Instance (TGI).
+
+
+* 
+**Ce qu'il fait (Quoi) :** Il prépare le rôle d'audience, acte les débats en direct, saisit le dispositif textuel de la sentence dictée par le juge et notifie les administrations concernées.
+
+
+* 
+**Pourquoi ce droit :** Il est le garant authentique de la procédure judiciaire. Son droit d'écriture est limité à la saisie des minutes d'audience (`Judgment_Details`) et à l'inscription des condamnations définitives, sans pouvoir émettre de mandats de sa propre initiative.
+
+
+
+---
+
+## 🔄 2. Déroulement Chronologique : Du Premier PV à la Condamnation
+
+En RDC, la chaîne pénale se déploie selon des étapes strictes, ici optimisées par l'architecture interconnectée de la plateforme:
+
+### Étape 1 : La Constatation et l'Instruction Préliminaire (L'OPJ)
+
+* 
+**Action :** Suite à la découverte du crime, l'utilisateur `opj_mwamba` ouvre un dossier unique sur sa tablette en mode déconnecté (Offline-First) pour parer aux coupures de réseau. Il génère un identifiant universel pour l'affaire (`Case_UUID`).
+
+
+* 
+**Procédure :** Il auditionne les suspects et saisit les déclarations. Pour valider le premier PV de constatation, il appose son empreinte digitale, ce qui génère un `Signature_Hash` cryptographique. Dès cet instant, le Code du numérique s'applique : le document est scellé, immuable, et l'OPJ ne peut plus le modifier ou le supprimer pour détruire des preuves.
+
+
+
+### Étape 2 : Le Transfert au Parquet et l'Instruction (Le Magistrat)
+
+* 
+**Action :** Dès qu'une connexion internet (3G/4G ou VSAT) est détectée, le micro-serveur du commissariat se synchronise automatiquement avec le Nœud Central de Kinshasa via un protocole chiffré sécurisé par un jeton d'intégrité mathématique.
+
+
+* 
+**Procédure :** Le dossier apparaît instantanément sur le tableau de bord de `mag_ilunga` au Parquet, appliquant le principe de la saisie unique (*Once-Only Principle*). Le magistrat attribue un numéro de Registre du Ministère Public (`rmp_reference`). Après analyse des preuves, il retient la qualification pénale (ex: Meurtre) basée sur les codes officiels (`Offense_Codes`). Il émet électroniquement un Mandat d'Arrêt Provisoire (MAP) signé biométriquement, basculant instantanément le citoyen au statut "Recherché" dans tout le pays.
+
+
+
+### Étape 3 : L'Interception Spontanée (L'Agent de Roulage)
+
+* 
+**Action :** Lors d'un contrôle routier à une barrière de la ville, l'agent `psr_mavinga` intercepte un véhicule suspect et scanne le numéro de carte d'électeur ou le NIN du conducteur.
+
+
+* 
+**Procédure :** Bien que son profil lui masque le dossier criminel détaillé, le système SUJC interroge le Nœud Central en arrière-plan. Le statut `mandat_statut` renvoie immédiatement un signal d'alerte rouge : "Individu sous Mandat d'Arrêt". L'agent de roulage maintient le suspect sur place et alerte immédiatement les unités d'intervention pour transférer le criminel devant son juge, matérialisant la fin du travail en silos.
+
+
+
+### Étape 4 : L'Audience, le Verdict et la Propagation (Le Greffier)
+
+* **Action :** Le prévenu est traduit devant le Tribunal de Grande Instance. Durant les audiences publiques, le greffier `clerk_mukania` enregistre les débats en direct dans l'onglet "Salle d'Audition".
+
+
+* 
+**Procédure :** Une fois le verdict de culpabilité prononcé par les juges, le greffier encode le dispositif de la sentence. Le juge président et le greffier valident l'acte par authentification forte double facteur (2FA). La validation finale déclenche instantanément des webhooks asynchrones qui brisent définitivement les anciennes failles administratives:
+
+
+1. La fiche du Casier Judiciaire du citoyen (`Criminal_Record_ID`) est créditée de la condamnation de façon automatique et inviolable, élimant les manipulations frauduleuses.
+
+
+2. Le titre de détention officiel (`Commitment_Title`) est poussé en temps réel vers le système informatique de la prison nationale (SIGE) pour acter l'écrou officiel et empêcher toute détention préventive abusive ou libération occulte.

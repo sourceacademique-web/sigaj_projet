@@ -1,0 +1,132 @@
+{% load static tailwind_tags %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0095c9">
+    <link rel="icon" type="image/png" href="{% static 'img/logo-rdc.png' %}">
+    <title>{% block title %}Diagnostic Justice RDC{% endblock %}</title>
+    {% tailwind_css %}
+    <link rel="stylesheet" href="{% static 'css/charte-graphique.css' %}">
+    <script src="{% static 'vendor/lucide.js' %}"></script>
+    {% block extra_css %}{% endblock %}
+</head>
+<body class="min-h-screen flex flex-col bg-page text-slate-800">
+
+<!-- Barre tricolore — charte gouvernementale (10 px) -->
+<div class="rdc-tricolor-bar" aria-hidden="true">
+    <span></span><span></span><span></span>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     NAVBAR — fond blanc, logo institutionnel, bouton jaune
+═══════════════════════════════════════════════════════════════════ -->
+<header class="site-header">
+    <div class="site-header__inner">
+        <div class="site-header__row">
+            <a href="{% url 'dashboard:home' %}" class="shrink-0 no-underline text-inherit">
+                {% include "composants/logo_block.html" with size=46 on_dark=False %}
+            </a>
+
+            <nav class="site-header__nav" aria-label="Navigation principale">
+                <a href="{% url 'dashboard:home' %}" class="nav-link">Accueil</a>
+                <a href="{% url 'dashboard:system_list' %}" class="nav-link">Systèmes</a>
+                <a href="{% url 'dashboard:weakness_list' %}" class="nav-link">Faiblesses</a>
+                <a href="{% url 'dashboard:solutions' %}" class="nav-link">Solutions</a>
+            </nav>
+
+            <div class="site-header__actions">
+                {% if user.is_authenticated %}
+                <a href="{% url 'sigaj:dossier_list' %}" class="btn btn--primary">
+                    Espace SIGAJ
+                </a>
+                {% else %}
+                <a href="{% url 'sigaj:login' %}" class="nav-link">
+                    Connexion personnel
+                </a>
+                <a href="{% url 'sigaj:register' %}" class="btn btn--primary hidden lg:inline-flex">
+                    Inscription SIGAJ
+                </a>
+                {% endif %}
+            </div>
+
+            <button id="mobile-menu-btn" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')"
+                    class="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100 transition-colors" aria-label="Menu">
+                <i data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden pb-4 space-y-1">
+            <a href="{% url 'dashboard:home' %}" class="block px-3 py-2 rounded-lg text-sm font-bold uppercase text-slate-600 hover:bg-slate-100">Accueil</a>
+            <a href="{% url 'dashboard:system_list' %}" class="block px-3 py-2 rounded-lg text-sm font-bold uppercase text-slate-600 hover:bg-slate-100">Systèmes</a>
+            <a href="{% url 'dashboard:weakness_list' %}" class="block px-3 py-2 rounded-lg text-sm font-bold uppercase text-slate-600 hover:bg-slate-100">Faiblesses</a>
+            <a href="{% url 'dashboard:solutions' %}" class="block px-3 py-2 rounded-lg text-sm font-bold uppercase text-slate-600 hover:bg-slate-100">Solutions</a>
+            {% if user.is_authenticated %}
+            <a href="{% url 'sigaj:dossier_list' %}" class="block mt-2 px-3 py-2.5 rounded-lg text-sm font-bold uppercase text-center btn btn--primary">Espace SIGAJ</a>
+            {% else %}
+            <a href="{% url 'sigaj:login' %}" class="block px-3 py-2 rounded-lg text-sm font-bold uppercase text-slate-600 hover:bg-slate-100">Connexion personnel</a>
+            <a href="{% url 'sigaj:register' %}" class="block mt-2 px-3 py-2.5 rounded-lg text-sm font-bold uppercase text-center btn btn--primary">Inscription SIGAJ</a>
+            {% endif %}
+        </div>
+    </div>
+</header>
+
+<main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-[6.25rem] py-10">
+    {% block content %}{% endblock %}
+</main>
+
+<!-- Barre tricolore au-dessus du pied de page -->
+<div class="rdc-tricolor-bar" aria-hidden="true">
+    <span></span><span></span><span></span>
+</div>
+
+<footer class="site-footer">
+    <div class="site-footer__inner flex flex-col md:flex-row gap-10">
+        <div class="md:w-72 shrink-0 flex flex-col gap-5">
+            {% include "composants/logo_block.html" with size=46 on_dark=True %}
+            <p class="text-xs text-slate-400 leading-relaxed">
+                Diagnostic centralisé des faiblesses du système judiciaire en RDC, et des
+                solutions concrètes pour y répondre.
+            </p>
+        </div>
+
+        <div class="hidden md:block w-px bg-white/10"></div>
+
+        <div class="flex-1 grid grid-cols-2 md:grid-cols-3 gap-8">
+            <div>
+                <h3 class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-4">Systèmes</h3>
+                <ul class="space-y-3 text-xs">
+                    <li><a href="{% url 'dashboard:system_detail' app_label='sigaj' %}" class="site-footer__link">SIGAJ</a></li>
+                    <li><a href="{% url 'dashboard:system_detail' app_label='sigm' %}" class="site-footer__link">SIGM</a></li>
+                    <li><a href="{% url 'dashboard:system_detail' app_label='casier' %}" class="site-footer__link">Casier judiciaire</a></li>
+                    <li><a href="{% url 'dashboard:system_detail' app_label='sige' %}" class="site-footer__link">SIGE</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-4">Tableau de bord</h3>
+                <ul class="space-y-3 text-xs">
+                    <li><a href="{% url 'dashboard:weakness_list' %}" class="site-footer__link">Toutes les faiblesses</a></li>
+                    <li><a href="{% url 'dashboard:solutions' %}" class="site-footer__link">Toutes les solutions</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-4">À propos</h3>
+                <ul class="space-y-3 text-xs text-slate-300">
+                    <li>République Démocratique du Congo</li>
+                    <li>Pouvoir judiciaire — Réforme numérique</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="site-footer__inner site-footer__divider mt-10 pt-6 text-xs text-slate-400 text-center">
+        &copy; 2026 République Démocratique du Congo — Diagnostic Justice RDC. Tous droits réservés.
+    </div>
+</footer>
+
+<script>
+    try { if (window.lucide) lucide.createIcons(); } catch (e) {}
+</script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>

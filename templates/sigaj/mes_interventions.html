@@ -1,0 +1,99 @@
+{% extends "sigaj/base_sigaj.html" %}
+
+{% block title %}Mes interventions — SIGAJ{% endblock %}
+
+{% block sigaj_content %}
+
+<div class="mb-4">
+    <h1 class="text-2xl sm:text-3xl font-bold text-brand mb-1">Mes interventions</h1>
+    <p class="text-slate-600">
+        Tout endroit où vous êtes intervenu(e), même sans en être responsable — créés, modifiés,
+        consultés, mentionné(e) comme témoin, ou liés à un mandat ou un jugement que vous avez
+        signé. Pour vos dossiers propres (créés ou assignés), voir
+        <a href="{% url 'sigaj:mes_dossiers' %}" class="text-accent-blue underline">Mes dossiers</a>.
+    </p>
+</div>
+
+<div class="flex gap-2 mb-6">
+    <a href="{% url 'sigaj:mes_interventions' %}" class="btn {% if vue == 'en_cours' %}btn--secondary{% else %}btn--outline{% endif %}">
+        Vue d'ensemble
+    </a>
+    <a href="{% url 'sigaj:mes_interventions' %}?vue=scelles" class="btn {% if vue == 'scelles' %}btn--secondary{% else %}btn--outline{% endif %}">
+        Actes scellés
+    </a>
+</div>
+
+{% if vue == 'scelles' %}
+<div class="card p-5 mb-8">
+    <h2 class="section-label mb-4">Mandats signés ({{ actes_scelles.mandats|length }})</h2>
+    {% for mandat in actes_scelles.mandats %}
+    <div class="border-b border-slate-100 last:border-0 py-3 flex items-start justify-between gap-3">
+        <div>
+            <p class="font-medium text-slate-800">{{ mandat.get_type_mandat_display }} — {{ mandat.dossier.defendant }}</p>
+            <p class="text-xs text-slate-400">Émis le {{ mandat.date_emission }} · dossier {{ mandat.dossier.case_uuid }}</p>
+        </div>
+        <a href="{% url 'sigaj:dossier_detail' case_uuid=mandat.dossier.case_uuid %}" class="link-back shrink-0">Voir <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></a>
+    </div>
+    {% empty %}
+    <p class="text-slate-500 text-sm">Aucun mandat signé par vous pour le moment.</p>
+    {% endfor %}
+</div>
+
+<div class="card p-5">
+    <h2 class="section-label mb-4">Jugements scellés ({{ actes_scelles.jugements|length }})</h2>
+    {% for jugement in actes_scelles.jugements %}
+    <div class="border-b border-slate-100 last:border-0 py-3 flex items-start justify-between gap-3">
+        <div>
+            <p class="font-medium text-slate-800">{{ jugement.dossier.defendant }}</p>
+            <p class="text-xs text-slate-400">Scellé le {{ jugement.date_scellement|date:"d/m/Y" }} · dossier {{ jugement.dossier.case_uuid }}</p>
+        </div>
+        <a href="{% url 'sigaj:dossier_detail' case_uuid=jugement.dossier.case_uuid %}" class="link-back shrink-0">Voir <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></a>
+    </div>
+    {% empty %}
+    <p class="text-slate-500 text-sm">Aucun jugement scellé par vous pour le moment.</p>
+    {% endfor %}
+</div>
+{% else %}
+<div class="card p-5 mb-8">
+    <h2 class="section-label mb-4">Dossiers ({{ dossiers|length }})</h2>
+    {% for entry in dossiers %}
+    <a href="{% url 'sigaj:dossier_detail' case_uuid=entry.dossier.case_uuid %}"
+       class="card card--interactive block p-4 mb-3 last:mb-0">
+        <div class="flex items-start justify-between gap-3">
+            <div>
+                <p class="font-medium text-slate-800 mb-1">{{ entry.dossier.defendant }}</p>
+                <p class="text-xs text-slate-400">
+                    {{ entry.dossier.numero_rmp|default:entry.dossier.case_uuid }} ·
+                    {{ entry.dossier.jurisdiction }}
+                </p>
+                <p class="text-xs text-slate-500 mt-1">{{ entry.actions|join:", " }}</p>
+            </div>
+            <span class="text-xs text-slate-400 shrink-0">{{ entry.derniere_intervention.horodatage|date:"d/m/Y H:i" }}</span>
+        </div>
+    </a>
+    {% empty %}
+    <p class="text-slate-500 text-sm">Aucun dossier lié à votre activité pour le moment.</p>
+    {% endfor %}
+</div>
+
+<div class="card p-5">
+    <h2 class="section-label mb-4">Fiches individuelles ({{ fiches|length }})</h2>
+    {% for entry in fiches %}
+    <a href="{% url 'sigaj:fiche_individu_detail' pk=entry.fiche.pk %}"
+       class="card card--interactive block p-4 mb-3 last:mb-0">
+        <div class="flex items-start justify-between gap-3">
+            <div>
+                <p class="font-medium text-slate-800 mb-1">{{ entry.fiche.nom }} {{ entry.fiche.post_nom }}</p>
+                <p class="text-xs text-slate-400">NIN {{ entry.fiche.nin }}</p>
+                <p class="text-xs text-slate-500 mt-1">{{ entry.actions|join:", " }}</p>
+            </div>
+            <span class="text-xs text-slate-400 shrink-0">{{ entry.derniere_intervention.horodatage|date:"d/m/Y H:i" }}</span>
+        </div>
+    </a>
+    {% empty %}
+    <p class="text-slate-500 text-sm">Aucune fiche liée à votre activité pour le moment.</p>
+    {% endfor %}
+</div>
+{% endif %}
+
+{% endblock %}

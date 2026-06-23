@@ -1,0 +1,46 @@
+{% extends "sigaj/base_sigaj.html" %}
+
+{% block title %}Coffre-fort des signatures — SIGAJ{% endblock %}
+
+{% block sigaj_content %}
+
+<div class="mb-6">
+    <h1 class="text-2xl sm:text-3xl font-bold text-brand mb-1">Coffre-fort des signatures</h1>
+    <p class="text-slate-600">File d'attente de scellement biométrique et historique des actes scellés.</p>
+</div>
+
+<div class="card p-5 mb-8">
+    <h2 class="section-label mb-4">En attente de co-signature du magistrat</h2>
+    {% for jugement in brouillons_en_attente %}
+    <div class="border border-slate-200 rounded-lg p-4 mb-3 last:mb-0 flex items-start justify-between gap-3">
+        <div>
+            <p class="font-medium text-slate-800">{{ jugement.dossier.defendant }}</p>
+            <p class="text-xs text-slate-400">Rédigée le {{ jugement.date_creation }} · dossier {{ jugement.dossier.case_uuid }}</p>
+        </div>
+        <a href="{% url 'sigaj:dossier_detail' case_uuid=jugement.dossier.case_uuid %}" class="link-back shrink-0">
+            Voir le dossier <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+        </a>
+    </div>
+    {% empty %}
+    <p class="text-slate-500 text-sm">Aucune minute en attente de scellement.</p>
+    {% endfor %}
+</div>
+
+<div class="card p-5">
+    <h2 class="section-label mb-4">Historique des empreintes (actes scellés)</h2>
+    {% for jugement in actes_scelles %}
+    <div class="border-b border-slate-100 last:border-0 py-3">
+        <div class="flex items-start justify-between gap-3">
+            <p class="font-medium text-slate-800">{{ jugement.dossier.defendant }}</p>
+            <span class="text-xs text-slate-400 shrink-0">{{ jugement.date_scellement }}</span>
+        </div>
+        <p class="text-xs text-slate-400 font-mono truncate mt-1" title="{{ jugement.signature_hash }}">
+            Signature : {{ jugement.signature_hash|truncatechars:32 }}
+        </p>
+    </div>
+    {% empty %}
+    <p class="text-slate-500 text-sm">Aucun acte scellé pour le moment.</p>
+    {% endfor %}
+</div>
+
+{% endblock %}

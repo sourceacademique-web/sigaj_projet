@@ -1,0 +1,40 @@
+{% comment %}
+Bandeau d'alertes de procédure — attend une variable `alertes` (liste de
+dicts produits par sigaj.nullites.detecter_alertes), triée de la plus grave
+à la moins grave. Inclure avec {% include "sigaj/_alertes_procedure.html" with alertes=alertes_procedure %}
+{% endcomment %}
+{% if alertes %}
+<div class="card p-5 mb-8">
+    <h2 class="section-label mb-4 flex items-center gap-2">
+        <i data-lucide="alert-triangle" class="w-3.5 h-3.5"></i>
+        {{ alertes|length }} alerte{{ alertes|length|pluralize }} de procédure détectée{{ alertes|length|pluralize }}
+    </h2>
+    {% for alerte in alertes %}
+    <div class="border rounded-lg p-4 mb-3 last:mb-0
+        {% if alerte.gravite == 'bloquante' %}border-red-300 bg-red-50
+        {% elif alerte.gravite == 'majeure' %}border-orange-300 bg-orange-50
+        {% else %}border-blue-200 bg-blue-50{% endif %}">
+        <div class="flex items-start justify-between gap-3 mb-1">
+            <p class="font-semibold text-sm
+                {% if alerte.gravite == 'bloquante' %}text-red-700
+                {% elif alerte.gravite == 'majeure' %}text-orange-700
+                {% else %}text-blue-700{% endif %}">
+                {{ alerte.titre }}
+            </p>
+            <span class="shrink-0 inline-flex px-2 py-0.5 rounded-full text-xs font-semibold
+                {% if alerte.gravite == 'bloquante' %}bg-red-200 text-red-800
+                {% elif alerte.gravite == 'majeure' %}bg-orange-200 text-orange-800
+                {% else %}bg-blue-200 text-blue-800{% endif %}">
+                {% if alerte.gravite == 'bloquante' %}Bloquante{% elif alerte.gravite == 'majeure' %}Majeure{% else %}Info{% endif %}
+            </span>
+        </div>
+        <p class="text-sm text-slate-700">{{ alerte.message }}</p>
+    </div>
+    {% endfor %}
+    <p class="text-xs text-slate-400 mt-2">
+        Alertes indicatives recalculées en direct à partir des dates et statuts enregistrés —
+        ce prototype ne modélise pas de moteur de délais légaux complet (cf. README). La
+        vérification de la légalité de la procédure reste de votre responsabilité.
+    </p>
+</div>
+{% endif %}

@@ -1,0 +1,28 @@
+{% extends "sigaj/base_sigaj.html" %}
+
+{% block title %}Salle d'audition — SIGAJ{% endblock %}
+
+{% block sigaj_content %}
+
+<div class="mb-6">
+    <h1 class="text-2xl sm:text-3xl font-bold text-brand mb-1">Salle d'audition</h1>
+    <p class="text-slate-600">Dossiers en instruction sans minute rédigée — saisie du dispositif de la sentence.</p>
+</div>
+
+<div class="card p-5">
+    {% for dossier in dossiers %}
+    <div class="flex items-center justify-between gap-3 border-b border-slate-100 last:border-0 py-3">
+        <div>
+            <p class="font-medium text-slate-800">{{ dossier.defendant }}</p>
+            <p class="text-xs text-slate-400">{{ dossier.numero_rmp|default:dossier.case_uuid }}</p>
+        </div>
+        <a href="{% url 'sigaj:jugement_draft_create' case_uuid=dossier.case_uuid %}" class="btn btn--secondary shrink-0 inline-flex items-center gap-2">
+            <i data-lucide="file-edit" class="w-4 h-4"></i> Rédiger la minute
+        </a>
+    </div>
+    {% empty %}
+    <p class="text-slate-500 text-sm">Aucun dossier en attente de rédaction.</p>
+    {% endfor %}
+</div>
+
+{% endblock %}

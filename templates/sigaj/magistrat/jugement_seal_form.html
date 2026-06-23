@@ -1,0 +1,73 @@
+{% extends "sigaj/base_sigaj.html" %}
+
+{% block title %}Sceller le jugement — SIGAJ{% endblock %}
+
+{% block sigaj_content %}
+
+<div class="flex items-center justify-between gap-4 mb-6">
+    <h1 class="text-2xl sm:text-3xl font-bold text-brand">Scellement de l'acte</h1>
+    <a href="{% url 'sigaj:juge_chambre_signature' %}" class="link-back">
+        <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> Retour à la file d'attente
+    </a>
+</div>
+
+<div class="max-w-2xl mx-auto">
+
+    <div class="card p-6 mb-6">
+        <p class="text-xs uppercase tracking-wider text-slate-400 font-mono mb-1">
+            {{ dossier.numero_rmp|default:dossier.case_uuid }}
+        </p>
+        <h2 class="text-xl font-bold text-slate-800 mb-4">{{ dossier.defendant }}</h2>
+
+        {% if jugement.get_qualification_code_display %}
+        <p class="section-label mb-1">Qualification pénale</p>
+        <p class="text-sm font-semibold text-slate-800 mb-4">{{ jugement.get_qualification_code_display }}</p>
+        {% endif %}
+
+        <p class="section-label mb-1">Dispositif (minute du greffe)</p>
+        <p class="text-sm text-slate-700 whitespace-pre-line mb-4">{{ jugement.dispositif }}</p>
+
+        {% if jugement.peine_prononcee %}
+        <p class="section-label mb-1">Peine retenue</p>
+        <p class="text-2xl font-bold text-brand mb-4">⚖️ {{ jugement.peine_prononcee }}</p>
+        {% endif %}
+
+        <div class="border-t border-slate-200 pt-4 mt-2">
+            <p class="text-sm text-green-700 flex items-center gap-2">
+                <i data-lucide="check-circle" class="w-4 h-4"></i>
+                Greffier {{ jugement.enregistre_par }} — minute rédigée le {{ jugement.date_creation|date:"d/m/Y à H:i" }}
+            </p>
+        </div>
+    </div>
+
+    <p class="alert-restricted mb-4">
+        <i data-lucide="alert-triangle" class="w-3.5 h-3.5 shrink-0"></i>
+        Le scellement est définitif : une fois co-signé, ce dossier passe au statut « Jugé » et
+        devient verrouillé contre toute modification (immuabilité post-signature). Si la minute
+        comporte une erreur, fermez cet écran sans signer et faites corriger le greffier.
+    </p>
+
+    <div class="card p-6">
+        <p class="section-label mb-4 flex items-center gap-2">
+            <i data-lucide="fingerprint" class="w-4 h-4"></i> Validation biométrique conjointe
+        </p>
+        <form method="post" class="sigaj-form">
+            {% csrf_token %}
+
+            {% for field in form %}
+            <div class="mb-4">
+                <label for="{{ field.id_for_label }}" class="block text-sm font-medium text-slate-700 mb-1">{{ field.label }}</label>
+                {{ field }}
+                {% if field.help_text %}<p class="text-xs text-slate-400 mt-1">{{ field.help_text }}</p>{% endif %}
+                {% if field.errors %}<p class="text-xs text-red-600 mt-1">{{ field.errors|striptags }}</p>{% endif %}
+            </div>
+            {% endfor %}
+
+            <button type="submit" class="btn btn--secondary w-full flex items-center justify-center gap-2 text-base py-3">
+                <i data-lucide="fingerprint" class="w-5 h-5"></i> Apposer votre empreinte pour sceller l'acte
+            </button>
+        </form>
+    </div>
+</div>
+
+{% endblock %}

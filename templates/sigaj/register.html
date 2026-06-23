@@ -1,0 +1,141 @@
+{% extends "sigaj/base_auth.html" %}
+
+{% block title %}Inscription personnel — SIGAJ{% endblock %}
+
+{% block auth_shell_class %}auth-shell auth-shell--wide{% endblock %}
+
+{% block auth_content %}
+<div class="auth-card card p-6 sm:p-8">
+    <div class="badge-rdc mb-4">Enregistrement personnel</div>
+    <h1 class="text-2xl font-bold text-brand mb-1">Inscription au SIGAJ</h1>
+    <p class="text-sm text-slate-500 mb-6">
+        Créez votre profil pour accéder au dossier numérique unifié et assurer
+        la reconnaissance de votre structure judiciaire dans la chaîne RDC.
+    </p>
+
+    {% if form.non_field_errors %}
+    <div class="mb-4 alert-error">{{ form.non_field_errors }}</div>
+    {% endif %}
+
+    <form method="post" class="auth-form" novalidate>
+        {% csrf_token %}
+
+        <section class="auth-section">
+            <h2 class="auth-section__title">1. Compte d'accès</h2>
+            <p class="auth-section__desc">
+                Identifiants de connexion au portail SIGAJ. Chaque agent est rattaché
+                à un profil unique pour la traçabilité des accès.
+            </p>
+            <div class="auth-grid auth-grid--2">
+                <div class="auth-field">
+                    <label for="{{ form.username.id_for_label }}">{{ form.username.label }}</label>
+                    {{ form.username }}
+                    {% if form.username.errors %}<p class="field-error">{{ form.username.errors|striptags }}</p>{% endif %}
+                </div>
+                <div class="auth-field">
+                    <label for="{{ form.email.id_for_label }}">{{ form.email.label }}</label>
+                    {{ form.email }}
+                    {% if form.email.errors %}<p class="field-error">{{ form.email.errors|striptags }}</p>{% endif %}
+                </div>
+                <div class="auth-field">
+                    <label for="{{ form.password1.id_for_label }}">{{ form.password1.label }}</label>
+                    {{ form.password1 }}
+                    {% if form.password1.errors %}<p class="field-error">{{ form.password1.errors|striptags }}</p>{% endif %}
+                </div>
+                <div class="auth-field">
+                    <label for="{{ form.password2.id_for_label }}">{{ form.password2.label }}</label>
+                    {{ form.password2 }}
+                    {% if form.password2.errors %}<p class="field-error">{{ form.password2.errors|striptags }}</p>{% endif %}
+                </div>
+            </div>
+        </section>
+
+        <section class="auth-section">
+            <h2 class="auth-section__title">2. Identification professionnelle</h2>
+            <p class="auth-section__desc">
+                Socle d'identification du personnel judiciaire — matricule et coordonnées
+                liés au référentiel national des structures.
+            </p>
+            <div class="auth-grid auth-grid--2">
+                <div class="auth-field">
+                    <label for="{{ form.nom.id_for_label }}">{{ form.nom.label }}</label>
+                    {{ form.nom }}
+                    {% if form.nom.errors %}<p class="field-error">{{ form.nom.errors|striptags }}</p>{% endif %}
+                </div>
+                <div class="auth-field">
+                    <label for="{{ form.post_nom.id_for_label }}">{{ form.post_nom.label }}</label>
+                    {{ form.post_nom }}
+                    {% if form.post_nom.errors %}<p class="field-error">{{ form.post_nom.errors|striptags }}</p>{% endif %}
+                </div>
+                <div class="auth-field">
+                    <label for="{{ form.prenom.id_for_label }}">{{ form.prenom.label }}</label>
+                    {{ form.prenom }}
+                    {% if form.prenom.errors %}<p class="field-error">{{ form.prenom.errors|striptags }}</p>{% endif %}
+                </div>
+                <div class="auth-field">
+                    <label for="{{ form.matricule.id_for_label }}">{{ form.matricule.label }}</label>
+                    {{ form.matricule }}
+                    {% if form.matricule.help_text %}<p class="helptext">{{ form.matricule.help_text }}</p>{% endif %}
+                    {% if form.matricule.errors %}<p class="field-error">{{ form.matricule.errors|striptags }}</p>{% endif %}
+                </div>
+                <div class="auth-field">
+                    <label for="{{ form.telephone.id_for_label }}">{{ form.telephone.label }}</label>
+                    {{ form.telephone }}
+                    {% if form.telephone.errors %}<p class="field-error">{{ form.telephone.errors|striptags }}</p>{% endif %}
+                </div>
+            </div>
+        </section>
+
+        <section class="auth-section">
+            <h2 class="auth-section__title">3. Affectation judiciaire</h2>
+            <p class="auth-section__desc">
+                Classification de votre rôle et de la juridiction traitant les affaires —
+                base de l'interopérabilité SIGAJ · SIGM · Casier · SIGE.
+            </p>
+            <div class="auth-grid auth-grid--2">
+                <div class="auth-field">
+                    <label for="{{ form.role.id_for_label }}">{{ form.role.label }}</label>
+                    {{ form.role }}
+                    {% if form.role.errors %}<p class="field-error">{{ form.role.errors|striptags }}</p>{% endif %}
+                </div>
+                <div class="auth-field">
+                    <label for="{{ form.institution.id_for_label }}">{{ form.institution.label }}</label>
+                    {{ form.institution }}
+                    {% if form.institution.help_text %}<p class="helptext">{{ form.institution.help_text }}</p>{% endif %}
+                    {% if form.institution.errors %}<p class="field-error">{{ form.institution.errors|striptags }}</p>{% endif %}
+                </div>
+            </div>
+        </section>
+
+        <section class="auth-section">
+            <h2 class="auth-section__title">4. Signature électronique</h2>
+            <p class="auth-section__desc">
+                Ce code, distinct de votre mot de passe, tient lieu de confirmation biométrique
+                pour sceller électroniquement vos mandats et jugements (Code du numérique).
+            </p>
+            <div class="auth-grid auth-grid--2">
+                <div class="auth-field">
+                    <label for="{{ form.code_signature.id_for_label }}">{{ form.code_signature.label }}</label>
+                    {{ form.code_signature }}
+                    {% if form.code_signature.help_text %}<p class="helptext">{{ form.code_signature.help_text }}</p>{% endif %}
+                    {% if form.code_signature.errors %}<p class="field-error">{{ form.code_signature.errors|striptags }}</p>{% endif %}
+                </div>
+                <div class="auth-field">
+                    <label for="{{ form.code_signature_confirm.id_for_label }}">{{ form.code_signature_confirm.label }}</label>
+                    {{ form.code_signature_confirm }}
+                    {% if form.code_signature_confirm.errors %}<p class="field-error">{{ form.code_signature_confirm.errors|striptags }}</p>{% endif %}
+                </div>
+            </div>
+        </section>
+
+        <button type="submit" class="btn btn--primary w-full">
+            Créer mon compte SIGAJ
+        </button>
+    </form>
+
+    <p class="auth-footer-links">
+        Déjà inscrit ?
+        <a href="{% url 'sigaj:login' %}">Se connecter</a>
+    </p>
+</div>
+{% endblock %}

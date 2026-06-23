@@ -1,0 +1,29 @@
+<script>
+(function () {
+    // Capture la position GPS du terminal en tâche de fond (best-effort,
+    // jamais bloquant) et l'attache à tout formulaire soumis sur la page,
+    // pour alimenter le champ "localisation" du journal d'audit.
+    var coords = null;
+    if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(
+            function (pos) { coords = { lat: pos.coords.latitude, lon: pos.coords.longitude }; },
+            function () {},
+            { timeout: 4000, maximumAge: 60000 }
+        );
+    }
+    document.addEventListener('submit', function (e) {
+        if (!coords || !(e.target instanceof HTMLFormElement)) return;
+        var form = e.target;
+        [['gps_lat', coords.lat], ['gps_lon', coords.lon]].forEach(function (pair) {
+            var input = form.querySelector('input[name="' + pair[0] + '"]');
+            if (!input) {
+                input = document.createElement('input');
+                input.type = 'hidden';
+                input.name = pair[0];
+                form.appendChild(input);
+            }
+            input.value = pair[1];
+        });
+    }, true);
+})();
+</script>

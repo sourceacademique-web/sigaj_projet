@@ -1,0 +1,61 @@
+{% extends "sigaj/base_sigaj.html" %}
+
+{% block title %}Dossiers — SIGAJ{% endblock %}
+
+{% block sigaj_content %}
+
+<div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+    <div>
+        <h1 class="text-2xl sm:text-3xl font-bold text-brand mb-1">Dossiers</h1>
+        <p class="text-slate-600">{{ dossiers|length }} dossier{{ dossiers|length|pluralize }} visible{{ dossiers|length|pluralize }}.</p>
+    </div>
+    {% if request.user.is_superuser or request.user.personnel.role == 'opj' or request.user.personnel.role == 'greffier' %}
+    <a href="{% url 'sigaj:dossier_create' %}" class="btn btn--secondary flex items-center gap-2">
+        <i data-lucide="plus" class="w-4 h-4"></i> Nouveau dossier
+    </a>
+    {% endif %}
+</div>
+
+<form method="get" class="card p-4 mb-8 grid sm:grid-cols-4 gap-3 sigaj-form">
+    <select name="statut" class="rounded-md text-sm py-2" onchange="this.form.submit()">
+        <option value="">Tous les statuts</option>
+        {% for value, label in statut_choices %}
+        <option value="{{ value }}" {% if value == statut_filtre %}selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+    </select>
+
+    <a href="{% url 'sigaj:dossier_list' %}" class="link-reset">
+        <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Réinitialiser
+    </a>
+</form>
+
+<div class="grid sm:grid-cols-2 gap-4">
+    {% for dossier in dossiers %}
+    <a href="{% url 'sigaj:dossier_detail' case_uuid=dossier.case_uuid %}"
+       class="card card--interactive block p-5">
+        <div class="flex items-start justify-between gap-2 mb-2">
+            <h2 class="font-medium text-slate-800">{{ dossier.defendant.nom }} {{ dossier.defendant.post_nom }}</h2>
+            <span class="shrink-0 inline-flex px-2 py-0.5 rounded-full text-xs font-semibold
+                {% if dossier.statut == 'ouvert' %}bg-blue-100 text-blue-700
+                {% elif dossier.statut == 'instruction' %}bg-yellow-100 text-yellow-800
+                {% elif dossier.statut == 'juge' %}bg-green-100 text-green-700
+                {% elif dossier.statut == 'classe' %}bg-slate-200 text-slate-600
+                {% endif %}">
+                {{ dossier.get_statut_display }}
+            </span>
+        </div>
+        <p class="text-sm text-slate-500 mb-3">{{ dossier.nature_infraction|truncatewords:20 }}</p>
+        <div class="flex flex-wrap items-center gap-2 text-xs text-slate-400">
+            <span class="font-mono">{{ dossier.case_uuid }}</span>
+            <span>·</span>
+            <span class="font-medium text-accent-blue">{{ dossier.jurisdiction.nom }}</span>
+            <span>·</span>
+            <span>{{ dossier.date_ouverture }}</span>
+        </div>
+    </a>
+    {% empty %}
+    <p class="text-slate-500 col-span-2">Aucun dossier ne correspond à ces filtres.</p>
+    {% endfor %}
+</div>
+
+{% endblock %}

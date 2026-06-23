@@ -1,0 +1,55 @@
+{% extends "sigaj/base_sigaj.html" %}
+
+{% block title %}Vérification rapide de mandat — SIGAJ{% endblock %}
+
+{% block sigaj_content %}
+
+<h1 class="text-2xl sm:text-3xl font-bold text-brand mb-1">Vérification rapide de mandat</h1>
+<p class="text-slate-600 mb-6">Recherchez par NIN si une personne fait l'objet d'un mandat actif — sans accès à ses informations personnelles.</p>
+
+<form method="get" class="card p-4 mb-8 flex flex-wrap gap-3 sigaj-form">
+    <input type="text" name="nin" value="{{ nin }}" placeholder="Numéro d'identification nationale (NIN)…"
+           class="rounded-md text-sm py-2 flex-1 min-w-[200px]" autofocus>
+    <button type="submit" class="btn btn--secondary flex items-center gap-2">
+        <i data-lucide="search" class="w-4 h-4"></i> Vérifier
+    </button>
+</form>
+
+{% if recherche_effectuee %}
+    {% if not fiche %}
+    <div class="card p-5">
+        <p class="text-slate-500 text-sm">Aucune fiche individuelle ne correspond à ce NIN.</p>
+    </div>
+    {% else %}
+    <div class="card p-5 mb-4">
+        <h2 class="section-label mb-3">Identité</h2>
+        <dl class="space-y-2 text-sm">
+            <div class="flex justify-between gap-2">
+                <dt class="text-slate-500">Nom complet</dt>
+                <dd class="font-medium text-slate-800 text-right">{{ fiche.nom }} {{ fiche.post_nom }} {{ fiche.prenom }}</dd>
+            </div>
+            <div class="flex justify-between gap-2">
+                <dt class="text-slate-500">Sexe</dt>
+                <dd class="font-medium text-slate-800 text-right">{{ fiche.get_sexe_display }}</dd>
+            </div>
+        </dl>
+        <p class="text-xs text-slate-400 mt-3">Filiation, adresse et autres informations personnelles non affichées à ce niveau d'accès.</p>
+    </div>
+
+    <div class="rounded-xl shadow-sm border p-5 {% if mandats_actifs %}bg-red-50 border-red-200{% else %}bg-green-50 border-green-200{% endif %}">
+        <h2 class="text-xs uppercase tracking-wider font-bold mb-3 {% if mandats_actifs %}text-red-700{% else %}text-green-700{% endif %}">
+            {% if mandats_actifs %}Mandat(s) actif(s){% else %}Aucun mandat actif{% endif %}
+        </h2>
+        {% for mandat in mandats_actifs %}
+        <div class="card p-4 mb-3 last:mb-0 border-red-200">
+            <p class="font-medium text-slate-800">{{ mandat.get_type_mandat_display }}</p>
+            <p class="text-xs text-slate-400">Émis le {{ mandat.date_emission }} — {{ mandat.dossier.jurisdiction.nom }}</p>
+        </div>
+        {% empty %}
+        <p class="text-sm text-green-700">Cette personne ne fait l'objet d'aucun mandat actif.</p>
+        {% endfor %}
+    </div>
+    {% endif %}
+{% endif %}
+
+{% endblock %}

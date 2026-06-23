@@ -1,0 +1,28 @@
+{% extends "sigaj/base_sigaj.html" %}
+
+{% block title %}Caisse numérique — SIGAJ{% endblock %}
+
+{% block sigaj_content %}
+
+<div class="mb-6">
+    <h1 class="text-2xl sm:text-3xl font-bold text-brand mb-1">Caisse numérique</h1>
+    <p class="text-slate-600">Notes de perception et suivi des paiements électroniques des frais de greffe.</p>
+</div>
+
+<div class="card p-6 max-w-2xl">
+    <p class="alert-restricted mb-4">
+        <i data-lucide="construction" class="w-3.5 h-3.5 shrink-0"></i>
+        Module non implémenté dans ce prototype.
+    </p>
+    <p class="text-sm text-slate-600 mb-3">
+        Le SUJC ne dispose pas encore de passerelle de paiement (Mobile Money, FinTech, banque
+        partenaire). Cette page affichera, une fois le module fiscal développé :
+    </p>
+    <ul class="text-sm text-slate-600 list-disc pl-5 space-y-1">
+        <li>La génération automatique d'une note de perception (QR Code) à chaque amende ou frais prononcé.</li>
+        <li>Le suivi en temps réel des paiements validés par les opérateurs Mobile Money / banques.</li>
+        <li>La bascule automatique du statut de la créance vers « Soldée » dès confirmation du paiement.</li>
+    </ul>
+</div>
+
+{% endblock %}

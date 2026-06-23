@@ -1,0 +1,158 @@
+{% extends "sigaj/base_sigaj.html" %}
+
+{% block title %}Suivi interconnexion — SIGAJ{% endblock %}
+
+{% block sigaj_content %}
+
+<div class="mb-6">
+    <h1 class="text-2xl sm:text-3xl font-bold text-brand mb-1">Suivi interconnexion</h1>
+    <p class="text-slate-600">
+        Tour de contrôle de vos jugements scellés : vérifiez que chaque condamnation a bien
+        atteint l'administration pénitentiaire, sans avoir à appeler le greffe.
+    </p>
+</div>
+
+<div class="grid sm:grid-cols-3 gap-4 mb-8">
+    <div class="card p-5">
+        <p class="section-label mb-1">Jugements scellés aujourd'hui</p>
+        <p class="text-3xl font-bold text-brand">{{ nb_scelles_aujourdhui }}</p>
+    </div>
+    <div class="card p-5">
+        <p class="section-label mb-1">Écrous SIGE reçus</p>
+        <p class="text-3xl font-bold text-green-600">{{ nb_ecrous_recus }}</p>
+        <p class="text-xs text-slate-400 mt-1">Confirmés par la création du dossier carcéral</p>
+    </div>
+    <div class="card p-5 {% if not nb_en_attente %}opacity-50{% endif %}">
+        <p class="section-label mb-1">En attente de réception (SIGE)</p>
+        <p class="text-3xl font-bold {% if nb_en_attente %}text-orange-600{% else %}text-slate-400{% endif %}">{{ nb_en_attente }}</p>
+    </div>
+</div>
+
+<form method="get" class="card p-4 mb-6 flex flex-wrap gap-3 sigaj-form">
+    <input type="text" name="q" value="{{ q }}" placeholder="Numéro RMP ou nom du prévenu…"
+           class="rounded-md border-slate-300 text-sm py-2 flex-1 min-w-[200px]">
+    <select name="statut" class="rounded-md text-sm py-2" onchange="this.form.submit()">
+        <option value="">Tous les statuts</option>
+        <option value="recu" {% if statut_filtre == 'recu' %}selected{% endif %}>Écrou reçu</option>
+        <option value="attente" {% if statut_filtre == 'attente' %}selected{% endif %}>En attente</option>
+    </select>
+    <button type="submit" class="btn btn--secondary">Filtrer</button>
+    {% if q or statut_filtre %}
+    <a href="{% url 'sigaj:juge_passerelles' %}" class="link-reset">
+        <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Réinitialiser
+    </a>
+    {% endif %}
+</form>
+
+<p class="alert-restricted mb-6">
+    <i data-lucide="construction" class="w-3.5 h-3.5 shrink-0"></i>
+    Casier Judiciaire et DGRK/FinTech : <strong>non connectés</strong> — aucun système externe
+    n'existe à interconnecter dans ce prototype mono-serveur (cf. README). Seule la colonne SIGE
+    reflète une donnée réelle : la création effective d'un dossier carcéral (<code>sige.Detenu</code>).
+</p>
+
+<div class="card p-5">
+    <table class="w-full text-sm">
+        <thead>
+            <tr class="text-left text-slate-400 text-xs uppercase border-b border-slate-200">
+                <th class="py-2 pr-3">Scellé le</th>
+                <th class="py-2 pr-3">Dossier</th>
+                <th class="py-2 pr-3">Destination</th>
+                <th class="py-2 pr-3">Statut</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for ligne in lignes %}
+            <tr class="border-b border-slate-100 last:border-0 cursor-pointer hover:bg-slate-50 sigaj-passerelle-row"
+                data-rmp="{{ ligne.jugement.dossier.numero_rmp|default:ligne.jugement.dossier.case_uuid }}"
+                data-defendant="{{ ligne.jugement.dossier.defendant }}"
+                data-scelle="{{ ligne.jugement.date_scellement|date:'d/m/Y H:i' }}"
+                data-signature="{{ ligne.jugement.signature_hash }}"
+                data-statut="{% if ligne.ecrou %}Écrou reçu{% elif ligne.attend_sige %}En attente{% else %}Sans objet (acquittement){% endif %}"
+                data-etablissement="{{ ligne.ecrou.etablissement.nom|default:'—' }}"
+                data-recu-le="{{ ligne.ecrou.date_creation|date:'d/m/Y H:i'|default:'—' }}"
+                data-hash="{{ ligne.ecrou.commitment_title_hash|default:'—' }}"
+                data-liberation="{{ ligne.ecrou.date_liberation_calculee|default:'—' }}">
+                <td class="py-3 pr-3 text-slate-500">{{ ligne.jugement.date_scellement|date:"d/m/Y H:i" }}</td>
+                <td class="py-3 pr-3">
+                    <p class="font-medium text-slate-800">{{ ligne.jugement.dossier.defendant }}</p>
+                    <p class="text-xs text-slate-400">{{ ligne.jugement.dossier.numero_rmp|default:ligne.jugement.dossier.case_uuid }}</p>
+                </td>
+                <td class="py-3 pr-3 text-slate-500">
+                    {% if ligne.ecrou %}{{ ligne.ecrou.etablissement.nom }}{% elif ligne.attend_sige %}SIGE (à recevoir){% else %}—{% endif %}
+                </td>
+                <td class="py-3 pr-3">
+                    {% if ligne.ecrou %}
+                    <span class="inline-flex px-2 py-0.5 rounded-full text-xs font-semibold bg-green-100 text-green-700">Écrou reçu</span>
+                    {% elif ligne.attend_sige %}
+                    <span class="inline-flex px-2 py-0.5 rounded-full text-xs font-semibold bg-orange-100 text-orange-700">En attente</span>
+                    {% else %}
+                    <span class="inline-flex px-2 py-0.5 rounded-full text-xs font-semibold bg-slate-200 text-slate-600">Sans objet</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="4" class="py-6 text-center text-slate-500">Aucun jugement ne correspond à ces filtres.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<div id="sigaj-drawer-overlay" class="hidden fixed inset-0 bg-black/30 z-40"></div>
+<aside id="sigaj-drawer" class="fixed top-0 right-0 h-full w-full sm:w-96 bg-white shadow-xl z-50 translate-x-full transition-transform duration-200 p-6 overflow-y-auto">
+    <div class="flex items-center justify-between mb-4">
+        <h2 class="text-lg font-bold text-brand">Détail de transmission</h2>
+        <button type="button" id="sigaj-drawer-close" class="text-slate-400 hover:text-slate-600">
+            <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+    </div>
+    <dl id="sigaj-drawer-content" class="space-y-3 text-sm"></dl>
+    <button type="button" onclick="window.print()" class="btn btn--outline mt-6 w-full flex items-center justify-center gap-2">
+        <i data-lucide="printer" class="w-4 h-4"></i> Imprimer le récépissé
+    </button>
+</aside>
+
+<script>
+(function () {
+    var overlay = document.getElementById('sigaj-drawer-overlay');
+    var drawer = document.getElementById('sigaj-drawer');
+    var content = document.getElementById('sigaj-drawer-content');
+    var closeBtn = document.getElementById('sigaj-drawer-close');
+    if (!drawer) return;
+
+    function champ(label, valeur) {
+        return '<div class="flex justify-between gap-3 border-b border-slate-100 pb-2">' +
+            '<dt class="text-slate-500">' + label + '</dt>' +
+            '<dd class="font-medium text-slate-800 text-right">' + valeur + '</dd></div>';
+    }
+
+    function ouvrir(row) {
+        var d = row.dataset;
+        var html = champ('Dossier', d.rmp) + champ('Prévenu', d.defendant) +
+            champ('Scellé le', d.scelle) + champ('Statut', d.statut);
+        if (d.signature && d.signature !== '') {
+            html += champ('Signature', d.signature.slice(0, 16) + '…');
+        }
+        if (d.statut === 'Écrou reçu') {
+            html += champ('Établissement', d.etablissement) + champ('Reçu le', d.recuLe) +
+                champ('Jeton de réception', d.hash.slice(0, 16) + '…') +
+                champ('Libération calculée', d.liberation);
+        }
+        content.innerHTML = html;
+        overlay.classList.remove('hidden');
+        drawer.classList.remove('translate-x-full');
+    }
+
+    function fermer() {
+        overlay.classList.add('hidden');
+        drawer.classList.add('translate-x-full');
+    }
+
+    document.querySelectorAll('.sigaj-passerelle-row').forEach(function (row) {
+        row.addEventListener('click', function () { ouvrir(row); });
+    });
+    closeBtn.addEventListener('click', fermer);
+    overlay.addEventListener('click', fermer);
+})();
+</script>
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends "sigaj/base_sigaj.html" %}
+
+{% block title %}Moniteur de synchro — SIGAJ{% endblock %}
+
+{% block sigaj_content %}
+
+<div class="mb-6">
+    <h1 class="text-2xl sm:text-3xl font-bold text-brand mb-1">Moniteur de synchro</h1>
+    <p class="text-slate-600">État de la liaison réseau et de la file d'attente de synchronisation locale.</p>
+</div>
+
+<div class="card p-6 max-w-2xl">
+    <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-sm font-semibold bg-green-100 text-green-700 mb-4">
+        <i data-lucide="server" class="w-4 h-4"></i> Mono-serveur — aucune synchronisation distante
+    </span>
+    <p class="alert-restricted mb-4">
+        <i data-lucide="construction" class="w-3.5 h-3.5 shrink-0"></i>
+        Module non implémenté dans ce prototype.
+    </p>
+    <p class="text-sm text-slate-600 mb-3">
+        Ce SIGAJ tourne aujourd'hui en mode mono-serveur classique : il n'existe ni micro-serveur
+        local chiffré (SQLCipher), ni synchroniseur asynchrone, ni Nœud Central à Kinshasa. Toute
+        écriture est immédiatement persistée dans la base unique du serveur. Cette page affichera,
+        une fois l'architecture Offline-First mise en place :
+    </p>
+    <ul class="text-sm text-slate-600 list-disc pl-5 space-y-1">
+        <li>Le nombre d'actes signés en file d'attente locale, non encore transmis au Nœud Central.</li>
+        <li>L'état de la liaison réseau (VSAT, 4G, ou coupure) détecté par le service d'arrière-plan.</li>
+        <li>Un bouton « Forcer la synchronisation » déclenchant le calcul du jeton d'intégrité J_I.</li>
+    </ul>
+</div>
+
+{% endblock %}

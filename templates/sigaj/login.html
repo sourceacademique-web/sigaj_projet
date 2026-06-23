@@ -1,0 +1,64 @@
+{% extends "sigaj/base_auth.html" %}
+
+{% block title %}Connexion personnel — SIGAJ{% endblock %}
+
+{% block auth_shell_class %}auth-shell auth-shell--wide{% endblock %}
+
+{% block auth_content %}
+<div class="auth-card card p-6 sm:p-8">
+    <div class="badge-rdc mb-4">Personnel judiciaire</div>
+    <h1 class="text-2xl font-bold text-brand mb-1">Connexion au SIGAJ</h1>
+    <p class="text-sm text-slate-500 mb-6">
+        Accédez au Système d'Information de Gestion des Activités Judiciaires (SIGAJ)
+        et au dossier numérique unifié de la chaîne judiciaire RDC.
+    </p>
+
+    {% if messages %}
+    <div class="mb-4 space-y-2">
+        {% for message in messages %}
+        <div class="{% if message.tags == 'success' %}alert-success{% else %}alert-error{% endif %}">{{ message }}</div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    {% if form.non_field_errors %}
+    <div class="mb-4 alert-error">{{ form.non_field_errors }}</div>
+    {% endif %}
+
+    <form method="post" class="auth-form" novalidate>
+        {% csrf_token %}
+        {% if redirect_field_value %}
+        <input type="hidden" name="{{ redirect_field_name }}" value="{{ redirect_field_value }}">
+        {% endif %}
+
+        <section class="auth-section">
+            <h2 class="auth-section__title">Identifiants de connexion</h2>
+            <p class="auth-section__desc">
+                Saisissez vos identifiants professionnels enregistrés lors de l'inscription
+                au portail SIGAJ.
+            </p>
+            <div class="auth-grid auth-grid--2">
+                <div class="auth-field">
+                    <label for="{{ form.username.id_for_label }}">{{ form.username.label }}</label>
+                    {{ form.username }}
+                    {% if form.username.errors %}<p class="field-error">{{ form.username.errors|striptags }}</p>{% endif %}
+                </div>
+                <div class="auth-field">
+                    <label for="{{ form.password.id_for_label }}">{{ form.password.label }}</label>
+                    {{ form.password }}
+                    {% if form.password.errors %}<p class="field-error">{{ form.password.errors|striptags }}</p>{% endif %}
+                </div>
+            </div>
+        </section>
+
+        <button type="submit" class="btn btn--primary w-full">
+            Se connecter
+        </button>
+    </form>
+
+    <p class="auth-footer-links">
+        Pas encore de compte ?
+        <a href="{% url 'sigaj:register' %}">S'inscrire au SIGAJ</a>
+    </p>
+</div>
+{% endblock %}

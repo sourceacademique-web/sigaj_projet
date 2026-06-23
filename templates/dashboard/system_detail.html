@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% load dashboard_extras %}
+
+{% block title %}{{ system.name }} — Diagnostic Justice RDC{% endblock %}
+
+{% block content %}
+
+<nav class="text-sm text-slate-500 mb-4">
+    <a href="{% url 'dashboard:system_list' %}" class="hover:text-[#00688f]">Systèmes</a>
+    <span class="mx-1">/</span>
+    <span class="text-slate-700 font-medium">{{ system.name }}</span>
+</nav>
+
+<section class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 sm:p-8 mb-10">
+    <div class="flex flex-col sm:flex-row sm:items-start sm:gap-4 gap-4">
+        <div class="w-14 h-14 rounded-xl bg-[#0a2540] text-white flex items-center justify-center shrink-0">
+            <i data-lucide="{{ system.icon_class }}" class="w-7 h-7"></i>
+        </div>
+        <div>
+            <h1 class="text-2xl sm:text-3xl font-bold text-[#0a2540]">{{ system.name }}</h1>
+            <p class="text-slate-500">{{ system.full_name }}</p>
+        </div>
+    </div>
+
+    <p class="text-slate-700 mt-6 leading-relaxed">{{ system.description }}</p>
+
+    <div class="grid sm:grid-cols-2 gap-4 mt-6">
+        <div class="bg-slate-50 rounded-lg border border-slate-200 p-4">
+            <h3 class="text-sm font-semibold text-[#0a2540] mb-1 flex items-center gap-1.5">
+                <i data-lucide="map-pin" class="w-4 h-4 text-[#0095c9]"></i> Déploiement
+            </h3>
+            <p class="text-sm text-slate-600">{{ system.deployment_info }}</p>
+        </div>
+        <div class="bg-slate-50 rounded-lg border border-slate-200 p-4">
+            <h3 class="text-sm font-semibold text-[#0a2540] mb-1 flex items-center gap-1.5">
+                <i data-lucide="triangle-alert" class="w-4 h-4 text-[#db3832]"></i> Résumé des faiblesses
+            </h3>
+            <p class="text-sm text-slate-600">{{ system.weaknesses_summary }}</p>
+        </div>
+    </div>
+</section>
+
+{% for analysis in analyses %}
+<section class="bg-[#0095c9]/5 border border-[#0095c9]/20 rounded-xl p-6 mb-10">
+    <h2 class="text-lg font-semibold text-[#0a2540] mb-2 flex items-center gap-2">
+        <i data-lucide="file-text" class="w-5 h-5 text-[#0095c9]"></i> Analyse détaillée
+    </h2>
+    <p class="text-slate-700 leading-relaxed">{{ analysis.detailed_analysis }}</p>
+    <p class="text-xs text-[#00688f] mt-3">Publiée le {{ analysis.created_at|date:"d/m/Y" }}</p>
+</section>
+{% endfor %}
+
+<h2 class="text-xl font-bold text-[#0a2540] mb-4">Faiblesses par catégorie</h2>
+<div class="space-y-8">
+    {% for category, weaknesses in categories.items %}
+    <div>
+        <h3 class="text-base font-semibold text-[#0095c9] mb-3">
+            <a href="{% url 'dashboard:category_detail' slug=category.slug %}" class="hover:underline">{{ category.title }}</a>
+        </h3>
+        <div class="grid sm:grid-cols-2 gap-4">
+            {% for weakness in weaknesses %}
+            <a href="{% url 'dashboard:weakness_detail' app_label=weakness.app_label pk=weakness.pk %}"
+               class="block bg-white rounded-lg border border-slate-200 p-4 hover:border-[#0095c9]/40 hover:shadow-sm transition-all">
+                <div class="flex items-start justify-between gap-2 mb-2">
+                    <h4 class="font-medium text-slate-800">{{ weakness.title }}</h4>
+                    <span class="shrink-0 inline-flex px-2 py-0.5 rounded-full text-xs font-semibold {{ weakness.severity|format_severity }}">
+                        {{ weakness.severity }}
+                    </span>
+                </div>
+                <p class="text-sm text-slate-500">{{ weakness.description|truncatewords:18 }}</p>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+{% endblock %}

@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+
+{% block title %}Accueil — Diagnostic Justice RDC{% endblock %}
+
+{% block content %}
+
+<section class="card px-6 py-10 sm:px-10 mb-10">
+    <div class="badge-rdc mb-5">
+        République Démocratique du Congo
+    </div>
+    <h1 class="text-3xl sm:text-4xl font-bold text-brand mb-3">
+        Diagnostic centralisé des systèmes judiciaires de la RDC
+    </h1>
+    <p class="text-slate-600 max-w-3xl">
+        Ce tableau de bord recense les faiblesses du SIGAJ, du SIGM, du Casier judiciaire
+        numérisé et du SIGE, organisées par catégorie, et propose pour chacune une solution
+        concrète et réaliste, adaptée au contexte congolais.
+    </p>
+</section>
+
+<section class="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-10">
+    <div class="card p-6 text-center">
+        <div class="icon-box mx-auto mb-3">
+            <i data-lucide="landmark" class="w-6 h-6"></i>
+        </div>
+        <p class="text-4xl font-extrabold text-brand">{{ stats.nb_systems }}</p>
+        <p class="mt-2 text-slate-500 font-medium">Systèmes analysés</p>
+    </div>
+    <div class="card p-6 text-center">
+        <div class="icon-box icon-box--red mx-auto mb-3">
+            <i data-lucide="triangle-alert" class="w-6 h-6"></i>
+        </div>
+        <p class="text-4xl font-extrabold text-accent-red">{{ stats.nb_weaknesses }}</p>
+        <p class="mt-2 text-slate-500 font-medium">Faiblesses identifiées</p>
+    </div>
+    <div class="card p-6 text-center">
+        <div class="w-12 h-12 rounded-xl flex items-center justify-center mx-auto mb-3 bg-emerald-500/10 text-emerald-700 border border-emerald-500/20">
+            <i data-lucide="lightbulb" class="w-6 h-6"></i>
+        </div>
+        <p class="text-4xl font-extrabold text-emerald-700">{{ stats.nb_solutions }}</p>
+        <p class="mt-2 text-slate-500 font-medium">Solutions proposées</p>
+    </div>
+</section>
+
+<section class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-10">
+    <div class="card p-6">
+        <h2 class="text-lg font-semibold text-brand mb-4">Répartition des faiblesses par catégorie</h2>
+        <div class="space-y-3">
+            {% for row in chart_data %}
+            <div>
+                <div class="flex justify-between text-sm mb-1">
+                    <a href="{% url 'dashboard:category_detail' slug=row.category.slug %}" class="font-medium text-slate-700 link-accent">
+                        {{ row.category.title }}
+                    </a>
+                    <span class="text-slate-500">{{ row.count }}</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-bar__fill" style="width: {{ row.percent }}%"></div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="card p-6">
+        <h2 class="text-lg font-semibold text-brand mb-4">Accès rapide</h2>
+        <div class="grid grid-cols-2 gap-3">
+            <a href="{% url 'dashboard:system_list' %}" class="card card--interactive p-4 text-center">
+                <i data-lucide="landmark" class="w-5 h-5 mx-auto mb-1 text-accent-blue"></i>
+                <span class="block font-semibold text-brand">Systèmes</span>
+                <span class="text-xs text-slate-500">SIGAJ, SIGM, Casier, SIGE</span>
+            </a>
+            <a href="{% url 'dashboard:weakness_list' %}" class="card card--interactive p-4 text-center">
+                <i data-lucide="triangle-alert" class="w-5 h-5 mx-auto mb-1 text-accent-blue"></i>
+                <span class="block font-semibold text-brand">Faiblesses</span>
+                <span class="text-xs text-slate-500">Filtrer par catégorie / sévérité</span>
+            </a>
+            <a href="{% url 'dashboard:solutions' %}" class="card card--interactive p-4 text-center">
+                <i data-lucide="lightbulb" class="w-5 h-5 mx-auto mb-1 text-accent-blue"></i>
+                <span class="block font-semibold text-brand">Solutions</span>
+                <span class="text-xs text-slate-500">Vue groupée par catégorie</span>
+            </a>
+        </div>
+    </div>
+</section>
+
+<section class="space-y-6">
+    {% for summary in summaries %}
+    <div class="card p-6">
+        <h2 class="text-lg font-semibold text-brand mb-2">{{ summary.title }}</h2>
+        <p class="text-slate-600 leading-relaxed">{{ summary.content }}</p>
+    </div>
+    {% endfor %}
+</section>
+
+{% endblock %}

@@ -1,0 +1,42 @@
+{% extends "sigaj/base_sigaj.html" %}
+
+{% block title %}Rédiger la minute — SIGAJ{% endblock %}
+
+{% block sigaj_content %}
+
+<div class="flex items-center justify-between gap-4 mb-2">
+    <h1 class="text-2xl sm:text-3xl font-bold text-brand">Rédiger la minute d'audience</h1>
+    <a href="{% url 'sigaj:dossier_detail' case_uuid=dossier.case_uuid %}" class="link-back">
+        <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> Retour au dossier
+    </a>
+</div>
+<p class="text-slate-600 mb-6">
+    Dossier <span class="font-mono text-sm">{{ dossier.case_uuid }}</span> — {{ dossier.defendant }}
+</p>
+
+<p class="alert-restricted mb-4">
+    <i data-lucide="info" class="w-3.5 h-3.5 shrink-0"></i>
+    Ce brouillon n'a aucune valeur juridique tant qu'il n'a pas été relu et scellé par
+    co-signature biométrique du magistrat du siège.
+</p>
+
+<div class="card p-6 max-w-2xl">
+    <form method="post" class="sigaj-form">
+        {% csrf_token %}
+
+        {% for field in form %}
+        <div class="mb-4">
+            <label for="{{ field.id_for_label }}" class="block text-sm font-medium text-slate-700 mb-1">{{ field.label }}</label>
+            {{ field }}
+            {% if field.help_text %}<p class="text-xs text-slate-400 mt-1">{{ field.help_text }}</p>{% endif %}
+            {% if field.errors %}<p class="text-xs text-red-600 mt-1">{{ field.errors|striptags }}</p>{% endif %}
+        </div>
+        {% endfor %}
+
+        <button type="submit" class="btn btn--secondary">
+            Enregistrer le brouillon
+        </button>
+    </form>
+</div>
+
+{% endblock %}

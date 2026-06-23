@@ -1,0 +1,237 @@
+{% extends "sigaj/base_sigaj.html" %}
+
+{% block title %}Dossier {{ dossier.case_uuid }} — SIGAJ{% endblock %}
+
+{% block sigaj_content %}
+
+<div class="flex flex-wrap items-start justify-between gap-4 mb-6">
+    <div>
+        <p class="text-xs uppercase tracking-wider text-slate-400 font-mono mb-1">{{ dossier.case_uuid }}</p>
+        <h1 class="text-2xl sm:text-3xl font-bold text-brand mb-2">{{ dossier.defendant.nom }} {{ dossier.defendant.post_nom }}</h1>
+        <span class="inline-flex px-2 py-0.5 rounded-full text-xs font-semibold
+            {% if dossier.statut == 'ouvert' %}bg-blue-100 text-blue-700
+            {% elif dossier.statut == 'instruction' %}bg-yellow-100 text-yellow-800
+            {% elif dossier.statut == 'juge' %}bg-green-100 text-green-700
+            {% elif dossier.statut == 'classe' %}bg-slate-200 text-slate-600
+            {% endif %}">
+            {{ dossier.get_statut_display }}
+        </span>
+    </div>
+    <div class="flex items-center gap-2">
+        {% if peut_gerer_acces %}
+        <a href="{% url 'sigaj:dossier_gerer_acces' case_uuid=dossier.case_uuid %}" class="btn btn--outline flex items-center gap-2">
+            <i data-lucide="shield" class="w-4 h-4"></i> Gérer les accès
+        </a>
+        {% endif %}
+        {% if peut_modifier_dossier %}
+        <a href="{% url 'sigaj:dossier_update' case_uuid=dossier.case_uuid %}" class="btn btn--secondary flex items-center gap-2">
+            <i data-lucide="pencil" class="w-4 h-4"></i> Modifier le dossier
+        </a>
+        {% endif %}
+        {% if request.user.is_superuser or request.user.personnel.role == 'magistrat_parquet' %}
+        <a href="{% url 'sigaj:dossier_transfer' case_uuid=dossier.case_uuid %}" class="btn btn--outline flex items-center gap-2">
+            <i data-lucide="send" class="w-4 h-4"></i> Transférer le dossier
+        </a>
+        {% endif %}
+    </div>
+</div>
+
+{% include "sigaj/_alertes_procedure.html" with alertes=alertes_procedure %}
+
+<div class="grid sm:grid-cols-2 gap-4 mb-8">
+    <div class="card p-5">
+        <h2 class="section-label mb-3">Informations du dossier</h2>
+        <dl class="space-y-2 text-sm">
+            <div class="flex justify-between gap-2">
+                <dt class="text-slate-500">Référence RMP</dt>
+                <dd class="font-medium text-slate-800 text-right">{{ dossier.numero_rmp|default:"—" }}</dd>
+            </div>
+            <div class="flex justify-between gap-2">
+                <dt class="text-slate-500">Juridiction</dt>
+                <dd class="font-medium text-slate-800 text-right">{{ dossier.jurisdiction.nom }}</dd>
+            </div>
+            <div class="flex justify-between gap-2">
+                <dt class="text-slate-500">Magistrat instructeur</dt>
+                <dd class="font-medium text-slate-800 text-right">{{ dossier.prosecutor }}</dd>
+            </div>
+            <div class="flex justify-between gap-2">
+                <dt class="text-slate-500">Date d'ouverture</dt>
+                <dd class="font-medium text-slate-800 text-right">{{ dossier.date_ouverture }}</dd>
+            </div>
+        </dl>
+        <h3 class="section-label mt-4 mb-1">Nature de l'infraction</h3>
+        <p class="text-sm text-slate-700 whitespace-pre-line">{{ dossier.nature_infraction }}</p>
+    </div>
+
+    <a href="{% url 'sigaj:fiche_individu_detail' pk=dossier.defendant.pk %}" class="card card--interactive block p-5">
+        <h2 class="section-label mb-3 flex items-center gap-2">
+            <i data-lucide="user" class="w-3.5 h-3.5"></i> Prévenu
+        </h2>
+        <p class="font-medium text-slate-800 mb-1">{{ dossier.defendant.nom }} {{ dossier.defendant.post_nom }} {{ dossier.defendant.prenom }}</p>
+        {% if voit_infos_personnelles %}
+        <dl class="space-y-2 text-sm mt-3">
+            <div class="flex justify-between gap-2">
+                <dt class="text-slate-500">NIN</dt>
+                <dd class="font-medium text-slate-800 text-right">{{ dossier.defendant.nin }}</dd>
+            </div>
+            <div class="flex justify-between gap-2">
+                <dt class="text-slate-500">Sexe</dt>
+                <dd class="font-medium text-slate-800 text-right">{{ dossier.defendant.get_sexe_display }}</dd>
+            </div>
+            <div class="flex justify-between gap-2">
+                <dt class="text-slate-500">Date de naissance</dt>
+                <dd class="font-medium text-slate-800 text-right">{{ dossier.defendant.date_naissance|default:"—" }}</dd>
+            </div>
+        </dl>
+        <p class="text-xs text-accent-blue mt-3 flex items-center gap-1">Voir la fiche individuelle <i data-lucide="arrow-right" class="w-3 h-3"></i></p>
+        {% else %}
+        <p class="alert-restricted mt-3">
+            <i data-lucide="lock" class="w-3.5 h-3.5 shrink-0"></i>
+            Informations personnelles restreintes — accès réservé à l'OPJ ayant ouvert ce dossier ou à un OPJ autorisé.
+        </p>
+        {% endif %}
+    </a>
+</div>
+
+<div class="card p-5 mb-8">
+    <div class="flex items-center justify-between gap-4 mb-4">
+        <h2 class="section-label">Mandats</h2>
+        {% if request.user.is_superuser or request.user.personnel.role == 'magistrat_parquet' %}
+        <a href="{% url 'sigaj:mandat_create' case_uuid=dossier.case_uuid %}" class="btn btn--secondary flex items-center gap-2">
+            <i data-lucide="plus" class="w-4 h-4"></i> Émettre un mandat
+        </a>
+        {% endif %}
+    </div>
+
+    {% for mandat in dossier.mandats.all %}
+    <div class="border border-slate-200 rounded-lg p-4 mb-3 last:mb-0">
+        <div class="flex items-start justify-between gap-2 mb-1">
+            <p class="font-medium text-slate-800">{{ mandat.get_type_mandat_display }}</p>
+            <span class="shrink-0 inline-flex px-2 py-0.5 rounded-full text-xs font-semibold {% if mandat.actif %}bg-green-100 text-green-700{% else %}bg-slate-200 text-slate-600{% endif %}">
+                {% if mandat.actif %}Actif{% else %}Inactif{% endif %}
+            </span>
+        </div>
+        <p class="text-xs text-slate-400 mb-2">Émis le {{ mandat.date_emission }} par {{ mandat.autorite_emettrice }}</p>
+        {% if mandat.motif %}<p class="text-sm text-slate-600 mb-2">{{ mandat.motif }}</p>{% endif %}
+        {% if mandat.signature_hash %}
+        <p class="text-xs text-slate-400 font-mono truncate" title="{{ mandat.signature_hash }}">Signature : {{ mandat.signature_hash|truncatechars:24 }}</p>
+        {% endif %}
+        {% if mandat.actif and request.user.is_superuser or mandat.actif and request.user.personnel.role == 'magistrat_parquet' %}
+        <a href="{% url 'sigaj:mandat_revoke' case_uuid=dossier.case_uuid mandat_id=mandat.pk %}" class="btn btn--outline mt-2 inline-flex items-center gap-2">
+            <i data-lucide="ban" class="w-3.5 h-3.5"></i> Révoquer
+        </a>
+        {% endif %}
+        {% if not mandat.actif and mandat.motif_revocation %}
+        <p class="text-xs text-slate-400 mt-2">Révoqué le {{ mandat.date_revocation }} par {{ mandat.revoque_par }} — {{ mandat.motif_revocation }}</p>
+        {% endif %}
+    </div>
+    {% empty %}
+    <p class="text-slate-500 text-sm">Aucun mandat n'a été émis pour ce dossier.</p>
+    {% endfor %}
+</div>
+
+<div class="card p-5">
+    <h2 class="section-label mb-4">Jugement</h2>
+
+    {% if dossier.jugement %}
+    <span class="inline-flex px-2 py-0.5 rounded-full text-xs font-semibold mb-3
+        {% if dossier.jugement.statut == 'scelle' %}bg-green-100 text-green-700{% else %}bg-yellow-100 text-yellow-800{% endif %}">
+        {{ dossier.jugement.get_statut_display }}
+    </span>
+    <dl class="space-y-2 text-sm mb-3">
+        {% if dossier.jugement.statut == 'scelle' %}
+        <div class="flex justify-between gap-2">
+            <dt class="text-slate-500">Tribunal</dt>
+            <dd class="font-medium text-slate-800 text-right">{{ dossier.jugement.tribunal.nom }}</dd>
+        </div>
+        <div class="flex justify-between gap-2">
+            <dt class="text-slate-500">Juge</dt>
+            <dd class="font-medium text-slate-800 text-right">{{ dossier.jugement.juge }}</dd>
+        </div>
+        {% endif %}
+        <div class="flex justify-between gap-2">
+            <dt class="text-slate-500">Greffier rédacteur</dt>
+            <dd class="font-medium text-slate-800 text-right">{{ dossier.jugement.enregistre_par }}</dd>
+        </div>
+        <div class="flex justify-between gap-2">
+            <dt class="text-slate-500">Date du jugement</dt>
+            <dd class="font-medium text-slate-800 text-right">{{ dossier.jugement.date_jugement }}</dd>
+        </div>
+        <div class="flex justify-between gap-2">
+            <dt class="text-slate-500">Réhabilitation</dt>
+            <dd class="font-medium text-slate-800 text-right">{% if dossier.jugement.statut_rehabilitation %}Oui{% else %}Non{% endif %}</dd>
+        </div>
+    </dl>
+    {% if dossier.jugement.get_qualification_code_display %}
+    <h3 class="section-label mb-1">Qualification retenue</h3>
+    <p class="text-sm text-slate-700 mb-3">{{ dossier.jugement.get_qualification_code_display }}</p>
+    {% endif %}
+    {% if dossier.jugement.faits_procedure %}
+    <h3 class="section-label mb-1">Faits et procédure</h3>
+    <p class="text-sm text-slate-700 whitespace-pre-line mb-3">{{ dossier.jugement.faits_procedure }}</p>
+    {% endif %}
+    {% if dossier.jugement.motifs %}
+    <h3 class="section-label mb-1">Motifs de la décision</h3>
+    <p class="text-sm text-slate-700 whitespace-pre-line mb-3">{{ dossier.jugement.motifs }}</p>
+    {% endif %}
+    <h3 class="section-label mb-1">Dispositif</h3>
+    <p class="text-sm text-slate-700 whitespace-pre-line mb-3">{{ dossier.jugement.dispositif }}</p>
+    {% if dossier.jugement.peine_prononcee %}
+    <h3 class="section-label mb-1">Peine prononcée</h3>
+    <p class="text-sm text-slate-700 whitespace-pre-line">{{ dossier.jugement.peine_prononcee }}</p>
+    {% endif %}
+    {% if dossier.jugement.signature_hash %}
+    <p class="text-xs text-slate-400 font-mono truncate mt-3" title="{{ dossier.jugement.signature_hash }}">Signature : {{ dossier.jugement.signature_hash|truncatechars:24 }}</p>
+    {% endif %}
+
+    {% if dossier.jugement.statut == 'brouillon' %}
+    <p class="alert-restricted mt-4 mb-3">
+        <i data-lucide="clock" class="w-3.5 h-3.5 shrink-0"></i>
+        Minute en attente de scellement par le magistrat du siège — sans valeur juridique pour l'instant.
+    </p>
+    {% if request.user.is_superuser or request.user.personnel.role == 'magistrat_siege' %}
+    <a href="{% url 'sigaj:jugement_seal' case_uuid=dossier.case_uuid %}" class="btn btn--secondary inline-flex items-center gap-2">
+        <i data-lucide="gavel" class="w-4 h-4"></i> Sceller le jugement
+    </a>
+    {% endif %}
+    {% endif %}
+    {% else %}
+    <p class="text-slate-500 text-sm mb-4">Aucune minute n'a encore été rédigée pour ce dossier.</p>
+    {% if dossier.statut == 'instruction' %}
+    {% if request.user.is_superuser or request.user.personnel.role == 'greffier' %}
+    <a href="{% url 'sigaj:jugement_draft_create' case_uuid=dossier.case_uuid %}" class="btn btn--secondary inline-flex items-center gap-2">
+        <i data-lucide="file-edit" class="w-4 h-4"></i> Rédiger la minute
+    </a>
+    {% endif %}
+    {% endif %}
+    {% endif %}
+</div>
+
+{% if voit_chronologie %}
+<div class="card p-5 mt-8">
+    <h2 class="section-label mb-4 flex items-center gap-2">
+        <i data-lucide="history" class="w-3.5 h-3.5"></i> Chronologie des saisies
+    </h2>
+    <p class="text-xs text-slate-400 mb-4">
+        Vue 360° — toutes les actions tracées sur ce dossier, ses mandats et son jugement, par ordre
+        chronologique. Réservée au magistrat du siège : le juge ne doit jamais se fier au seul
+        réquisitoire du Parquet pour reconstituer la procédure.
+    </p>
+    <ol class="space-y-3 border-l-2 border-slate-200 pl-4">
+        {% for entree in chronologie %}
+        <li class="relative">
+            <span class="absolute -left-[1.4rem] top-1 w-2 h-2 rounded-full bg-accent-blue"></span>
+            <p class="text-sm font-medium text-slate-800">{{ entree.get_action_display }}</p>
+            <p class="text-xs text-slate-400">
+                {{ entree.horodatage|date:"d/m/Y H:i" }} · {{ entree.personnel|default:"Système" }}
+                {% if entree.motif %} — {{ entree.motif }}{% endif %}
+            </p>
+        </li>
+        {% empty %}
+        <li class="text-slate-500 text-sm">Aucune action journalisée pour ce dossier.</li>
+        {% endfor %}
+    </ol>
+</div>
+{% endif %}
+
+{% endblock %}

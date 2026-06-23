@@ -1,0 +1,40 @@
+{% load static tailwind_tags %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0095c9">
+    <link rel="icon" type="image/png" href="{% static 'img/logo-rdc.png' %}">
+    <title>{% block title %}SIGAJ{% endblock %}</title>
+    {% tailwind_css %}
+    <link rel="stylesheet" href="{% static 'css/charte-graphique.css' %}">
+</head>
+<body class="auth-page">
+
+<div class="rdc-tricolor-bar" aria-hidden="true">
+    <span></span><span></span><span></span>
+</div>
+
+<header class="auth-header">
+    <div class="auth-header__inner">
+        <a href="{% url 'dashboard:home' %}" class="shrink-0 no-underline text-inherit">
+            {% include "composants/logo_block.html" with size=40 title="Espace SIGAJ" tagline="Gestion des affaires judiciaires" %}
+        </a>
+        <a href="{% url 'dashboard:home' %}" class="nav-link hidden sm:inline">← Retour au diagnostic</a>
+    </div>
+</header>
+
+<main class="auth-main">
+    <div class="{% block auth_shell_class %}auth-shell{% endblock %}">
+        {% block auth_content %}{% endblock %}
+    </div>
+</main>
+
+<div class="rdc-tricolor-bar" aria-hidden="true">
+    <span></span><span></span><span></span>
+</div>
+
+{% include "sigaj/_geoloc_audit.html" %}
+</body>
+</html>

@@ -1,0 +1,59 @@
+{% extends "sigaj/base_sigaj.html" %}
+
+{% block title %}Mes dossiers — SIGAJ{% endblock %}
+
+{% block sigaj_content %}
+
+<div class="mb-6">
+    <h1 class="text-2xl sm:text-3xl font-bold text-brand mb-1">Mes dossiers</h1>
+    <p class="text-slate-600">
+        {{ dossiers|length }} dossier{{ dossiers|length|pluralize }} dont vous êtes responsable —
+        créés par vous, ou dont vous êtes le magistrat instructeur, le juge ou le greffier traitant.
+        Pour tout endroit où vous êtes simplement intervenu(e) sans en être responsable, voir
+        <a href="{% url 'sigaj:mes_interventions' %}" class="text-accent-blue underline">Mes interventions</a>.
+    </p>
+</div>
+
+<form method="get" class="card p-4 mb-8 grid sm:grid-cols-4 gap-3 sigaj-form">
+    <select name="statut" class="rounded-md text-sm py-2" onchange="this.form.submit()">
+        <option value="">Tous les statuts</option>
+        {% for value, label in statut_choices %}
+        <option value="{{ value }}" {% if value == statut_filtre %}selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+    </select>
+
+    <a href="{% url 'sigaj:mes_dossiers' %}" class="link-reset">
+        <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Réinitialiser
+    </a>
+</form>
+
+<div class="grid sm:grid-cols-2 gap-4">
+    {% for dossier in dossiers %}
+    <a href="{% url 'sigaj:dossier_detail' case_uuid=dossier.case_uuid %}"
+       class="card card--interactive block p-5">
+        <div class="flex items-start justify-between gap-2 mb-2">
+            <h2 class="font-medium text-slate-800">{{ dossier.defendant.nom }} {{ dossier.defendant.post_nom }}</h2>
+            <span class="shrink-0 inline-flex px-2 py-0.5 rounded-full text-xs font-semibold
+                {% if dossier.statut == 'ouvert' %}bg-blue-100 text-blue-700
+                {% elif dossier.statut == 'instruction' %}bg-yellow-100 text-yellow-800
+                {% elif dossier.statut == 'juge' %}bg-green-100 text-green-700
+                {% elif dossier.statut == 'classe' %}bg-slate-200 text-slate-600
+                {% endif %}">
+                {{ dossier.get_statut_display }}
+            </span>
+        </div>
+        <p class="text-sm text-slate-500 mb-3">{{ dossier.nature_infraction|truncatewords:20 }}</p>
+        <div class="flex flex-wrap items-center gap-2 text-xs text-slate-400">
+            <span class="font-mono">{{ dossier.case_uuid }}</span>
+            <span>·</span>
+            <span class="font-medium text-accent-blue">{{ dossier.jurisdiction.nom }}</span>
+            <span>·</span>
+            <span>{{ dossier.date_ouverture }}</span>
+        </div>
+    </a>
+    {% empty %}
+    <p class="text-slate-500 col-span-2">Aucun dossier ne correspond à ces filtres.</p>
+    {% endfor %}
+</div>
+
+{% endblock %}

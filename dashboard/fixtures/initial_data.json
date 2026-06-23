@@ -1,0 +1,639 @@
+[
+  {
+    "model": "dashboard.weaknesscategory",
+    "pk": 1,
+    "fields": {
+      "title": "Infrastructure & Équipement",
+      "slug": "infrastructure-equipement",
+      "description": "Faiblesses liées au matériel informatique, aux serveurs et à la connectivité réseau nécessaires au fonctionnement quotidien des systèmes judiciaires.",
+      "order": 1
+    }
+  },
+  {
+    "model": "dashboard.weaknesscategory",
+    "pk": 2,
+    "fields": {
+      "title": "Sécurité & Protection des Données",
+      "slug": "securite-protection-donnees",
+      "description": "Faiblesses relatives au chiffrement, à la sauvegarde, à la souveraineté et à la protection des données personnelles et judiciaires contre le piratage ou la perte.",
+      "order": 2
+    }
+  },
+  {
+    "model": "dashboard.weaknesscategory",
+    "pk": 3,
+    "fields": {
+      "title": "Qualité & Fiabilité des Données",
+      "slug": "qualite-fiabilite-donnees",
+      "description": "Faiblesses concernant l'exactitude, la mise à jour, l'identification des usagers et la standardisation des données saisies dans les systèmes.",
+      "order": 3
+    }
+  },
+  {
+    "model": "dashboard.weaknesscategory",
+    "pk": 4,
+    "fields": {
+      "title": "Déploiement & Adoption",
+      "slug": "deploiement-adoption",
+      "description": "Faiblesses liées à la couverture géographique des systèmes, à la résistance au changement et au manque de formation continue des utilisateurs.",
+      "order": 4
+    }
+  },
+  {
+    "model": "dashboard.weaknesscategory",
+    "pk": 5,
+    "fields": {
+      "title": "Interopérabilité",
+      "slug": "interoperabilite",
+      "description": "Faiblesses dues à l'absence de communication entre les différents systèmes judiciaires, créant des silos d'information.",
+      "order": 5
+    }
+  },
+  {
+    "model": "dashboard.weaknesscategory",
+    "pk": 6,
+    "fields": {
+      "title": "Corruption & Transparence",
+      "slug": "corruption-transparence",
+      "description": "Faiblesses favorisant l'opacité, les pratiques irrégulières et l'absence de traçabilité des décisions et des transactions.",
+      "order": 6
+    }
+  },
+  {
+    "model": "dashboard.weaknesscategory",
+    "pk": 7,
+    "fields": {
+      "title": "Ressources Humaines & Formation",
+      "slug": "ressources-humaines-formation",
+      "description": "Faiblesses liées à la gestion des carrières, à la formation et au niveau de compétence numérique du personnel judiciaire.",
+      "order": 7
+    }
+  },
+  {
+    "model": "dashboard.globalsummary",
+    "pk": 1,
+    "fields": {
+      "title": "Un diagnostic centralisé pour réformer la justice congolaise",
+      "content": "Le SIGAJ, le SIGM, le Casier judiciaire numérisé et le SIGE partagent les mêmes maux structurels : déploiement partiel, absence d'interconnexion, dépendance persistante au papier et résistance au changement. Ce tableau de bord recense, organisation par organisation et catégorie par catégorie, l'ensemble des faiblesses identifiées sur le terrain afin de servir de socle objectif à toute réforme.",
+      "order": 1
+    }
+  },
+  {
+    "model": "dashboard.globalsummary",
+    "pk": 2,
+    "fields": {
+      "title": "De la faiblesse identifiée à la solution concrète",
+      "content": "Chaque faiblesse répertoriée est associée à une solution réaliste et actionnable : hébergement souverain homologué par l'ANCy, identifiant unique national, architecture hors-ligne avec synchronisation différée, registre d'audit inviolable, ou encore programmes de formation continue. L'objectif n'est pas seulement de constater, mais de corriger.",
+      "order": 2
+    }
+  },
+  {
+    "model": "dashboard.globalsummary",
+    "pk": 3,
+    "fields": {
+      "title": "Une feuille de route réaliste, adaptée au terrain",
+      "content": "Les solutions proposées tiennent compte des contraintes réelles de la RDC : instabilité de la connexion internet, parc informatique limité, niveaux de compétence numérique hétérogènes et nécessité de souveraineté sur les données judiciaires. Chaque recommandation vise un déploiement progressif, mesurable et soutenable.",
+      "order": 3
+    }
+  },
+  {
+    "model": "sigaj.system",
+    "pk": 1,
+    "fields": {
+      "name": "SIGAJ",
+      "full_name": "Système Intégré de Gestion des Activités Judiciaires (Greffes et Parquets)",
+      "description": "Le SIGAJ est l'outil numérique destiné à centraliser les activités des greffes et des parquets, conçu pour pallier les lenteurs et les pertes de dossiers liées au papier.",
+      "deployment_info": "Déployé dans 86 juridictions réparties sur seulement 14 villes du pays ; de vastes zones rurales restent sans aucun outil numérique judiciaire.",
+      "weaknesses_summary": "Dépendance persistante au papier, déploiement géographique restreint, absence d'interconnexion avec les parquets et les prisons, et manque de transparence institutionnelle sur ses fonctionnalités réelles.",
+      "icon_class": "scale"
+    }
+  },
+  {
+    "model": "sigaj.weakness",
+    "pk": 1,
+    "fields": {
+      "system": 1,
+      "category": 1,
+      "title": "Équipement matériel insuffisant par juridiction",
+      "severity": "Majeur",
+      "description": "Chaque juridiction ne dispose généralement que d'un seul ordinateur, d'un scanner et d'un onduleur, ce qui est largement insuffisant pour traiter le volume d'activités judiciaires à grande échelle.",
+      "solution": "Doter chaque greffe d'un kit numérique minimal (au moins trois postes, un scanner haute capacité et un onduleur certifié) financé via un partenariat public-privé avec les opérateurs télécoms locaux, et planifier un renouvellement triennal du matériel."
+    }
+  },
+  {
+    "model": "sigaj.weakness",
+    "pk": 2,
+    "fields": {
+      "system": 1,
+      "category": 1,
+      "title": "Instabilité de la connexion internet sur le terrain",
+      "severity": "Critique",
+      "description": "Les coupures fréquentes d'internet empêchent les applications de fonctionner correctement, en particulier hors de Kinshasa, forçant un retour aux registres papier.",
+      "solution": "Déployer une architecture hors-ligne (« offline-first ») avec base de données locale et synchronisation différée via les réseaux mobiles 4G existants dès le retour de la connexion, complétée par un VPN reliant les juridictions aux serveurs centraux."
+    }
+  },
+  {
+    "model": "sigaj.weakness",
+    "pk": 3,
+    "fields": {
+      "system": 1,
+      "category": 4,
+      "title": "Couverture géographique très limitée",
+      "severity": "Critique",
+      "description": "Le SIGAJ n'est présent que dans 86 juridictions concentrées dans seulement 14 villes, laissant de vastes zones du pays sans aucun outil numérique judiciaire.",
+      "solution": "Établir un plan national de déploiement par vagues prioritaires (capitales provinciales d'abord), avec un financement dédié et des objectifs de couverture annuels mesurables, rapportés publiquement par le Conseil Supérieur de la Magistrature."
+    }
+  },
+  {
+    "model": "sigaj.weakness",
+    "pk": 4,
+    "fields": {
+      "system": 1,
+      "category": 4,
+      "title": "Dépendance persistante au papier",
+      "severity": "Majeur",
+      "description": "Conçu pour pallier les lenteurs du papier, le système reste entravé par la persistance des dossiers physiques en parallèle, qui restent souvent la référence légale.",
+      "solution": "Rendre le dossier électronique juridiquement opposable, avec une valeur probante équivalente au papier, via une réforme réglementaire, et imposer une politique de « dossier numérique d'abord » dans les juridictions pilotes."
+    }
+  },
+  {
+    "model": "sigaj.weakness",
+    "pk": 5,
+    "fields": {
+      "system": 1,
+      "category": 4,
+      "title": "Manque de transparence institutionnelle sur les fonctionnalités",
+      "severity": "Modéré",
+      "description": "Le Conseil Supérieur de la Magistrature n'a pas publié de documentation précise sur les fonctionnalités du SIGAJ, ce qui complique son évaluation indépendante et son amélioration.",
+      "solution": "Publier une documentation technique et fonctionnelle officielle (cahier des charges, schéma de données) et soumettre le système à un audit indépendant annuel dont les résultats sont rendus publics."
+    }
+  },
+  {
+    "model": "sigaj.weakness",
+    "pk": 6,
+    "fields": {
+      "system": 1,
+      "category": 2,
+      "title": "Risque de profilage illicite et d'altération frauduleuse",
+      "severity": "Critique",
+      "description": "Des agents corrompus ou non habilités peuvent accéder aux informations judiciaires sans autorisation, les modifier frauduleusement ou les utiliser à des fins de profilage illicite.",
+      "solution": "Mettre en place un contrôle d'accès basé sur les rôles (RBAC) strict, avec authentification forte (OTP ou biométrie), et un registre d'audit inaltérable journalisant chaque consultation et modification."
+    }
+  },
+  {
+    "model": "sigaj.weakness",
+    "pk": 7,
+    "fields": {
+      "system": 1,
+      "category": 2,
+      "title": "Absence de chiffrement avancé et de plan de sauvegarde",
+      "severity": "Majeur",
+      "description": "Les données sensibles transitent et sont stockées sans chiffrement avancé, et il n'existe pas de procédure régulière de sauvegarde pour prévenir les pertes de données.",
+      "solution": "Chiffrer les données au repos et en transit (AES-256 / TLS), et instaurer une politique de sauvegarde automatisée quotidienne avec réplication vers un site secondaire souverain."
+    }
+  },
+  {
+    "model": "sigaj.weakness",
+    "pk": 8,
+    "fields": {
+      "system": 1,
+      "category": 5,
+      "title": "Silos avec les parquets et les établissements pénitentiaires",
+      "severity": "Critique",
+      "description": "Le SIGAJ ne communique pas de façon fluide avec les autres systèmes judiciaires (parquets, prisons), créant des silos de données et des ruptures dans le suivi des dossiers.",
+      "solution": "Concevoir une API REST sécurisée commune et un hub central d'échange de données utilisant un identifiant unique de dossier, permettant aux parquets, prisons et tribunaux de consulter et mettre à jour le même dossier en temps réel."
+    }
+  },
+  {
+    "model": "sigaj.weakness",
+    "pk": 9,
+    "fields": {
+      "system": 1,
+      "category": 5,
+      "title": "Déconnexion avec les bases fiscales pour le suivi des amendes",
+      "severity": "Majeur",
+      "description": "Les infractions pénales et routières enregistrées par la Police Nationale Congolaise sont déconnectées des bases de données fiscales (DGRK/DGI), empêchant tout suivi effectif du paiement des amendes transactionnelles.",
+      "solution": "Créer une interface d'échange automatisé entre la PNC et les administrations fiscales (DGRK/DGI) afin de rapprocher chaque infraction de son paiement, avec relance automatique en cas de non-paiement."
+    }
+  },
+  {
+    "model": "sigaj.weakness",
+    "pk": 10,
+    "fields": {
+      "system": 1,
+      "category": 3,
+      "title": "Données incomplètes ou non vérifiées",
+      "severity": "Majeur",
+      "description": "Les informations saisies dans le SIGAJ ne font l'objet d'aucune vérification systématique, entraînant des dossiers incomplets ou erronés.",
+      "solution": "Implémenter un module de validation automatique des formats et champs obligatoires avant tout enregistrement, couplé à une double validation humaine pour les champs critiques."
+    }
+  },
+  {
+    "model": "sigaj.weakness",
+    "pk": 11,
+    "fields": {
+      "system": 1,
+      "category": 7,
+      "title": "Compétences numériques hétérogènes du personnel",
+      "severity": "Modéré",
+      "description": "Les greffiers et agents judiciaires présentent des niveaux de maîtrise informatique très variables, ralentissant la saisie correcte des données.",
+      "solution": "Déployer un programme de formation continue certifiante (modules courts en présentiel et en ligne) avec évaluation périodique des compétences numériques du personnel judiciaire."
+    }
+  },
+  {
+    "model": "sigaj.systemanalysis",
+    "pk": 1,
+    "fields": {
+      "system": 1,
+      "detailed_analysis": "Le SIGAJ illustre la transition inachevée du papier vers le numérique dans les greffes et parquets congolais : déployé dans 86 juridictions sur seulement 14 villes, il reste freiné par un équipement minimal, une connectivité instable et une absence totale d'interconnexion avec les prisons et les administrations fiscales. Une refonte centrée sur l'interopérabilité, le mode hors-ligne et le contrôle d'accès est indispensable pour en faire un véritable outil de transformation plutôt qu'une couche numérique superposée au papier.",
+      "created_at": "2026-01-15T10:00:00Z"
+    }
+  },
+  {
+    "model": "sigm.system",
+    "pk": 1,
+    "fields": {
+      "name": "SIGM",
+      "full_name": "Système Intégré de Gestion des Magistrats",
+      "description": "Le SIGM est l'outil destiné à centraliser la carrière, les affectations et l'évaluation des magistrats congolais.",
+      "deployment_info": "Déploiement fragmenté et non uniforme sur le territoire, à l'image du SIGAJ, sans calendrier de généralisation connu.",
+      "weaknesses_summary": "Données de carrière peu fiables, absence d'intégration avec la gestion des affaires judiciaires, déploiement fragmenté et résistance des utilisateurs habitués au suivi manuel.",
+      "icon_class": "gavel"
+    }
+  },
+  {
+    "model": "sigm.weakness",
+    "pk": 1,
+    "fields": {
+      "system": 1,
+      "category": 3,
+      "title": "Collecte incomplète des données de carrière",
+      "severity": "Majeur",
+      "description": "La collecte des données relatives à la carrière et aux affectations des magistrats peine à être exhaustive, laissant des dossiers de carrière lacunaires.",
+      "solution": "Imposer une saisie obligatoire et standardisée des événements de carrière (nomination, mutation, sanction) au moment même de leur survenance, avec contrôle qualité automatique avant validation par le Conseil Supérieur de la Magistrature."
+    }
+  },
+  {
+    "model": "sigm.weakness",
+    "pk": 2,
+    "fields": {
+      "system": 1,
+      "category": 4,
+      "title": "Déploiement fragmenté sur le territoire",
+      "severity": "Majeur",
+      "description": "Comme le SIGAJ, le SIGM n'est pas déployé de façon uniforme, certaines juridictions n'y ayant pas du tout accès.",
+      "solution": "Aligner le calendrier de déploiement du SIGM sur celui du SIGAJ pour mutualiser l'infrastructure et la formation, juridiction par juridiction."
+    }
+  },
+  {
+    "model": "sigm.weakness",
+    "pk": 3,
+    "fields": {
+      "system": 1,
+      "category": 4,
+      "title": "Résistance au changement chez les utilisateurs",
+      "severity": "Modéré",
+      "description": "Les magistrats et greffiers, habitués à un suivi manuel de carrière, montrent une certaine résistance à l'appropriation du nouvel outil numérique.",
+      "solution": "Désigner des « relais numériques » dans chaque juridiction pilote pour accompagner leurs pairs, et valoriser l'usage effectif du SIGM dans les critères d'évaluation administrative."
+    }
+  },
+  {
+    "model": "sigm.weakness",
+    "pk": 4,
+    "fields": {
+      "system": 1,
+      "category": 5,
+      "title": "Absence d'intégration avec la gestion des affaires",
+      "severity": "Critique",
+      "description": "Le SIGM n'est pas connecté aux autres systèmes judiciaires, ce qui empêche de lier la charge de travail et les décisions d'un magistrat à sa gestion de carrière.",
+      "solution": "Relier le SIGM au hub central judiciaire via un identifiant unique de magistrat, permettant de croiser automatiquement le nombre d'affaires traitées avec le dossier de carrière."
+    }
+  },
+  {
+    "model": "sigm.weakness",
+    "pk": 5,
+    "fields": {
+      "system": 1,
+      "category": 7,
+      "title": "Difficulté à croiser dossiers d'affaires et profils de carrière",
+      "severity": "Majeur",
+      "description": "Faute d'identifiant commun, il est très difficile de rapprocher les dossiers d'affaires judiciaires traités par un magistrat de son propre profil de carrière.",
+      "solution": "Attribuer à chaque magistrat un identifiant unique national, lié au Numéro d'Identification Nationale délivré par l'ONIP, servant de clé de jointure entre le SIGM et les systèmes de gestion des affaires."
+    }
+  },
+  {
+    "model": "sigm.weakness",
+    "pk": 6,
+    "fields": {
+      "system": 1,
+      "category": 7,
+      "title": "Suivi peu fiable des affectations et des évaluations",
+      "severity": "Modéré",
+      "description": "Le processus de suivi des affectations et des évaluations périodiques des magistrats reste peu fiable et difficile à mettre à jour dans le temps.",
+      "solution": "Automatiser les rappels d'évaluation périodique et les workflows d'affectation, avec validation électronique horodatée par le Conseil Supérieur de la Magistrature."
+    }
+  },
+  {
+    "model": "sigm.weakness",
+    "pk": 7,
+    "fields": {
+      "system": 1,
+      "category": 7,
+      "title": "Compétence numérique variable compliquant l'adoption du RBAC",
+      "severity": "Majeur",
+      "description": "Les magistrats ont des niveaux de compétence numérique très variables, ce qui complique la mise en œuvre de contrôles d'accès basés sur les rôles (RBAC).",
+      "solution": "Simplifier les interfaces par profil de rôle et organiser une formation obligatoire au RBAC avant l'attribution des accès, avec un accompagnement renforcé pour les profils les moins à l'aise."
+    }
+  },
+  {
+    "model": "sigm.weakness",
+    "pk": 8,
+    "fields": {
+      "system": 1,
+      "category": 6,
+      "title": "Absence de signature électronique et d'audit trail sur les mandats",
+      "severity": "Critique",
+      "description": "Il manque une signature électronique et un registre d'audit inaltérable permettant de tracer qui a consulté, modifié ou validé un mandat d'arrêt impliquant un magistrat instructeur.",
+      "solution": "Rendre obligatoire la signature électronique qualifiée pour toute validation de mandat, couplée à un audit trail inviolable (horodatage et hachage chaîné) consultable par les organes de contrôle."
+    }
+  },
+  {
+    "model": "sigm.weakness",
+    "pk": 9,
+    "fields": {
+      "system": 1,
+      "category": 2,
+      "title": "Vulnérabilité des données de carrière aux risques de piratage",
+      "severity": "Majeur",
+      "description": "Les données personnelles et de carrière des magistrats sont exposées sans système de chiffrement avancé ni plan de sauvegarde régulier.",
+      "solution": "Chiffrer l'ensemble des dossiers de carrière et instaurer une sauvegarde automatisée vers un centre de données souverain agréé par l'Agence Nationale de Cybersécurité (ANCy)."
+    }
+  },
+  {
+    "model": "sigm.systemanalysis",
+    "pk": 1,
+    "fields": {
+      "system": 1,
+      "detailed_analysis": "Le SIGM souffre d'un mal commun à la gestion des ressources humaines judiciaires en RDC : des données de carrière incomplètes, aucun lien avec les systèmes de gestion des affaires, et un déploiement qui suit, sans jamais rattraper, celui du SIGAJ. L'absence d'identifiant unique de magistrat et de registre d'audit sur les mandats fragilise à la fois la fiabilité des données et la confiance dans les décisions prises. Une stratégie d'identifiant pivot national et de formation ciblée au RBAC est la priorité.",
+      "created_at": "2026-01-15T10:00:00Z"
+    }
+  },
+  {
+    "model": "casier.system",
+    "pk": 1,
+    "fields": {
+      "name": "Casier judiciaire",
+      "full_name": "Casier Judiciaire Numérisé",
+      "description": "Service chargé de la délivrance de l'extrait de casier judiciaire, encore largement dépendant de processus manuels.",
+      "deployment_info": "Délivrance centralisée par la Division du casier judiciaire ; le processus reste majoritairement manuel dans la plupart des juridictions.",
+      "weaknesses_summary": "Absence de traçabilité électronique, persistance de pratiques de corruption, données obsolètes, isolement par rapport aux parquets, et risques juridiques liés à l'hébergement et à l'identification des usagers.",
+      "icon_class": "file-lock-2"
+    }
+  },
+  {
+    "model": "casier.weakness",
+    "pk": 1,
+    "fields": {
+      "system": 1,
+      "category": 6,
+      "title": "Absence de traçabilité électronique des demandes",
+      "severity": "Critique",
+      "description": "Il est impossible de suivre électroniquement une demande de casier judiciaire, ce qui laisse place à des pratiques opaques tout au long du processus.",
+      "solution": "Mettre en place un portail de suivi en ligne attribuant un numéro de dossier unique à chaque demande, consultable par le citoyen en temps réel jusqu'à la délivrance."
+    }
+  },
+  {
+    "model": "casier.weakness",
+    "pk": 2,
+    "fields": {
+      "system": 1,
+      "category": 6,
+      "title": "Persistance des pratiques manuelles favorisant la corruption",
+      "severity": "Critique",
+      "description": "Le maintien d'un système largement papier ouvre la voie à des pratiques de corruption, notamment l'exigence de frais en liquide au-delà du tarif officiel.",
+      "solution": "Dématérialiser intégralement le paiement via mobile money et carte bancaire, avec génération automatique d'un reçu numérique, supprimant tout échange d'argent liquide."
+    }
+  },
+  {
+    "model": "casier.weakness",
+    "pk": 3,
+    "fields": {
+      "system": 1,
+      "category": 6,
+      "title": "Exigences de frais illégaux",
+      "severity": "Majeur",
+      "description": "Des agents exigent parfois de l'argent liquide au-delà du tarif officiel pour accélérer ou simplement traiter une demande.",
+      "solution": "Afficher publiquement le tarif officiel sur le portail numérique et permettre le signalement anonyme des demandes de paiement irrégulier, avec sanctions disciplinaires automatiques en cas de récidive constatée."
+    }
+  },
+  {
+    "model": "casier.weakness",
+    "pk": 4,
+    "fields": {
+      "system": 1,
+      "category": 6,
+      "title": "Risque d'accès illicite hors du monopole légal de délivrance",
+      "severity": "Majeur",
+      "description": "Le monopole régalien impose que seule la Division du casier judiciaire puisse délivrer l'extrait ; des initiatives non officielles risquent l'usurpation, et l'accès illicite ou le dépassement de pouvoir d'accès sont punis par le Code du numérique.",
+      "solution": "Restreindre techniquement la génération de l'extrait à un service certifié unique avec signature électronique de la Division du casier judiciaire, et journaliser tout accès dans un registre d'audit consultable par l'Inspectorat."
+    }
+  },
+  {
+    "model": "casier.weakness",
+    "pk": 5,
+    "fields": {
+      "system": 1,
+      "category": 3,
+      "title": "Données obsolètes au moment de la délivrance",
+      "severity": "Majeur",
+      "description": "Les délais de traitement manuel entraînent une obsolescence des données : l'extrait délivré peut ne pas refléter une condamnation récente.",
+      "solution": "Synchroniser automatiquement la base du casier judiciaire avec les jugements rendus par les tribunaux dès leur enregistrement définitif, supprimant le délai de saisie manuelle."
+    }
+  },
+  {
+    "model": "casier.weakness",
+    "pk": 6,
+    "fields": {
+      "system": 1,
+      "category": 3,
+      "title": "Multiplicité d'identifiants non standardisés",
+      "severity": "Critique",
+      "description": "Il manque une clé unique fiable liant le Numéro d'Identification Nationale (NIN de l'ONIP) et la carte d'électeur de la CENI, ce qui permet à une même personne d'être enregistrée sous plusieurs identités et de contourner son propre casier existant.",
+      "solution": "Adopter le NIN de l'ONIP comme identifiant pivot unique, avec un algorithme de validation de type Luhn pour détecter les erreurs de saisie, et une réconciliation automatique avec le numéro d'électeur de la CENI en attendant la généralisation de la carte d'identité nationale."
+    }
+  },
+  {
+    "model": "casier.weakness",
+    "pk": 7,
+    "fields": {
+      "system": 1,
+      "category": 2,
+      "title": "Hébergement et algorithmes non homologués",
+      "severity": "Critique",
+      "description": "Les données judiciaires sont stratégiques ; or certains systèmes utilisent un hébergement sur des serveurs cloud étrangers (hors RDC), proscrit pour des raisons de souveraineté numérique, ainsi que des algorithmes non homologués par l'ANCy.",
+      "solution": "Migrer vers un hébergement on-premise souverain, dans un centre de données certifié situé en RDC et homologué par l'Agence Nationale de Cybersécurité (ANCy), avec audit de conformité des algorithmes de chiffrement utilisés."
+    }
+  },
+  {
+    "model": "casier.weakness",
+    "pk": 8,
+    "fields": {
+      "system": 1,
+      "category": 2,
+      "title": "Absence de plan de sauvegarde et de chiffrement avancé",
+      "severity": "Majeur",
+      "description": "Faute de procédures régulières de sauvegarde et de chiffrement avancé, les données du casier judiciaire restent vulnérables au piratage et aux pertes.",
+      "solution": "Instaurer une sauvegarde chiffrée quotidienne répliquée sur un second site souverain, avec tests de restauration trimestriels."
+    }
+  },
+  {
+    "model": "casier.weakness",
+    "pk": 9,
+    "fields": {
+      "system": 1,
+      "category": 5,
+      "title": "Isolement par rapport aux parquets et aux tribunaux",
+      "severity": "Critique",
+      "description": "Le casier judiciaire numérisé n'est pas interconnecté avec les parquets et les tribunaux, qui ne peuvent donc pas vérifier ou alimenter automatiquement les antécédents judiciaires d'un justiciable.",
+      "solution": "Connecter le casier judiciaire au hub central judiciaire afin que chaque décision définitive d'un tribunal mette à jour automatiquement le casier, et que les parquets puissent consulter en lecture les antécédents via une API sécurisée."
+    }
+  },
+  {
+    "model": "casier.weakness",
+    "pk": 10,
+    "fields": {
+      "system": 1,
+      "category": 1,
+      "title": "Matériel insuffisant pour le traitement à grande échelle",
+      "severity": "Modéré",
+      "description": "Les bureaux du casier judiciaire ne disposent souvent que d'un ordinateur, d'un scanner et d'un onduleur, insuffisants pour absorber le volume de demandes.",
+      "solution": "Équiper en priorité les divisions du casier judiciaire des grandes villes d'un parc informatique renforcé et d'un onduleur industriel, financé par un fonds dédié alimenté par les frais de délivrance."
+    }
+  },
+  {
+    "model": "casier.weakness",
+    "pk": 11,
+    "fields": {
+      "system": 1,
+      "category": 4,
+      "title": "Points de délivrance concentrés dans les grandes villes",
+      "severity": "Modéré",
+      "description": "Le service de délivrance numérisée du casier judiciaire reste concentré dans quelques grandes villes, obligeant de nombreux citoyens à de longs déplacements.",
+      "solution": "Déployer des kiosques de demande en libre-service dans les antennes provinciales et permettre une demande initiale en ligne avec retrait local de l'extrait imprimé sécurisé."
+    }
+  },
+  {
+    "model": "casier.systemanalysis",
+    "pk": 1,
+    "fields": {
+      "system": 1,
+      "detailed_analysis": "Le casier judiciaire numérisé concentre les trois grands risques du secteur : la corruption (frais illégaux, absence de traçabilité), la souveraineté des données (hébergement et algorithmes non homologués) et la qualité de l'identification (absence de clé unique entre ONIP et CENI). Le monopole légal de délivrance, s'il protège contre l'usurpation, ne sera tenable dans la durée que si le service officiel devient lui-même plus rapide, plus transparent et accessible que les filières informelles qu'il cherche à remplacer.",
+      "created_at": "2026-01-15T10:00:00Z"
+    }
+  },
+  {
+    "model": "sige.system",
+    "pk": 1,
+    "fields": {
+      "name": "SIGE",
+      "full_name": "Système Intégré de Gestion des Écrous",
+      "description": "Le SIGE est l'outil de gestion des détentions et des écrous en milieu carcéral, censé fiabiliser le suivi des personnes détenues.",
+      "deployment_info": "Installé dans seulement 8 prisons sur les dizaines d'établissements pénitentiaires existants en RDC.",
+      "weaknesses_summary": "Déploiement quasi symbolique, infrastructure pénitentiaire inadaptée, rupture de continuité avec les juridictions, et absence d'audit trail sur les mandats d'arrêt et les écrous.",
+      "icon_class": "lock"
+    }
+  },
+  {
+    "model": "sige.weakness",
+    "pk": 1,
+    "fields": {
+      "system": 1,
+      "category": 4,
+      "title": "Déploiement quasi symbolique",
+      "severity": "Critique",
+      "description": "Le SIGE n'est installé que dans 8 prisons sur des dizaines d'établissements pénitentiaires existants en RDC, laissant l'immense majorité des prisons sans aucun suivi numérique des détenus.",
+      "solution": "Prioriser un déploiement par grandes maisons d'arrêt (Makala, Ndolo, Kasapa...) avec un objectif de couverture des chefs-lieux de province sous 24 mois, financé par un appui en partenariat public-privé et par les bailleurs internationaux."
+    }
+  },
+  {
+    "model": "sige.weakness",
+    "pk": 2,
+    "fields": {
+      "system": 1,
+      "category": 1,
+      "title": "Locaux inadaptés pour l'installation du système",
+      "severity": "Majeur",
+      "description": "Le SIGE est souvent installé dans des locaux inadaptés, à l'image du greffe pénitentiaire vétuste de la prison de Makala, compromettant la fiabilité du matériel.",
+      "solution": "Réhabiliter ou aménager un local technique sécurisé (alimentation stabilisée, climatisation minimale, accès restreint) dans chaque établissement pénitentiaire avant toute installation du SIGE."
+    }
+  },
+  {
+    "model": "sige.weakness",
+    "pk": 3,
+    "fields": {
+      "system": 1,
+      "category": 5,
+      "title": "Rupture de continuité avec les juridictions",
+      "severity": "Critique",
+      "description": "Les données saisies dans le SIGE ne sont pas partagées avec les juridictions, créant des ruptures de suivi entre la décision judiciaire et son exécution carcérale.",
+      "solution": "Interfacer le SIGE avec le hub central judiciaire afin que toute décision de mise en détention, de libération ou de transfert soit automatiquement reflétée dans le dossier judiciaire du détenu, et réciproquement."
+    }
+  },
+  {
+    "model": "sige.weakness",
+    "pk": 4,
+    "fields": {
+      "system": 1,
+      "category": 6,
+      "title": "Absence de signature électronique et d'audit trail sur les écrous",
+      "severity": "Critique",
+      "description": "Il n'existe pas de signature électronique ni de registre d'audit inaltérable permettant de tracer qui a consulté, modifié ou validé un mandat d'arrêt ou un écrou, notamment à la prison de Makala, ouvrant la voie à des libérations ou détentions irrégulières.",
+      "solution": "Rendre obligatoire un audit trail inviolable (horodatage et hachage chaîné non modifiable) pour toute opération sur un mandat ou un écrou, avec signature électronique du magistrat et du directeur d'établissement, consultable par les organes de contrôle judiciaire."
+    }
+  },
+  {
+    "model": "sige.weakness",
+    "pk": 5,
+    "fields": {
+      "system": 1,
+      "category": 7,
+      "title": "Compétence numérique variable du personnel pénitentiaire",
+      "severity": "Majeur",
+      "description": "Les agents pénitentiaires et de police ont des niveaux de compétence numérique très variables, ce qui complique l'adoption des contrôles d'accès basés sur les rôles (RBAC) au sein du SIGE.",
+      "solution": "Former en priorité un noyau d'agents référents numériques par établissement, avec un parcours de certification progressif avant l'attribution de droits d'accès étendus dans le RBAC."
+    }
+  },
+  {
+    "model": "sige.weakness",
+    "pk": 6,
+    "fields": {
+      "system": 1,
+      "category": 2,
+      "title": "Vulnérabilité des données de détention",
+      "severity": "Majeur",
+      "description": "Les données relatives aux détenus et à leur statut judiciaire sont exposées sans chiffrement avancé ni procédure de sauvegarde régulière.",
+      "solution": "Chiffrer la base des écrous et répliquer une sauvegarde quotidienne vers un site souverain distant, avec une restriction stricte des accès par établissement."
+    }
+  },
+  {
+    "model": "sige.weakness",
+    "pk": 7,
+    "fields": {
+      "system": 1,
+      "category": 3,
+      "title": "Données de détention incomplètes ou non standardisées",
+      "severity": "Modéré",
+      "description": "Les informations sur les détenus (identité, motif, durée de détention) sont saisies sans format standardisé ni contrôle de cohérence, provoquant des erreurs de suivi.",
+      "solution": "Standardiser les formulaires de saisie d'écrou avec des champs obligatoires contrôlés, et valider l'identité de chaque détenu via le Numéro d'Identification Nationale de l'ONIP lorsqu'il est disponible."
+    }
+  },
+  {
+    "model": "sige.systemanalysis",
+    "pk": 1,
+    "fields": {
+      "system": 1,
+      "detailed_analysis": "Avec seulement 8 prisons équipées, le SIGE reste, de tous les systèmes étudiés, celui dont le déploiement est le plus symbolique au regard des besoins réels. L'absence d'audit trail sur les mandats d'arrêt et les écrous, conjuguée à l'absence de lien avec les juridictions, expose le système à des libérations ou détentions irrégulières difficiles à détecter. La priorité doit aller à l'extension du parc d'établissements couverts et à la mise en place d'un registre d'audit inviolable, condition de la confiance dans le système.",
+      "created_at": "2026-01-15T10:00:00Z"
+    }
+  }
+]

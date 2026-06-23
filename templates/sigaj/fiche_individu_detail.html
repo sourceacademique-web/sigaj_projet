@@ -1,0 +1,106 @@
+{% extends "sigaj/base_sigaj.html" %}
+
+{% block title %}{{ fiche.nom }} {{ fiche.post_nom }} — SIGAJ{% endblock %}
+
+{% block sigaj_content %}
+
+<h1 class="text-2xl sm:text-3xl font-bold text-brand mb-1">{{ fiche.nom }} {{ fiche.post_nom }} {{ fiche.prenom }}</h1>
+<p class="text-slate-500 font-mono text-sm mb-6">{{ fiche.nin }}</p>
+
+<div class="grid sm:grid-cols-2 gap-4 mb-8">
+    <div class="card p-5">
+        <h2 class="section-label mb-3">Identification</h2>
+        <dl class="space-y-2 text-sm">
+            <div class="flex justify-between gap-2">
+                <dt class="text-slate-500">NIN</dt>
+                <dd class="font-medium text-slate-800 text-right">{{ fiche.nin }}</dd>
+            </div>
+            <div class="flex justify-between gap-2">
+                <dt class="text-slate-500">Numéro CENI</dt>
+                <dd class="font-medium text-slate-800 text-right">{{ fiche.ceni_id|default:"—" }}</dd>
+            </div>
+        </dl>
+    </div>
+
+    <div class="card p-5">
+        <h2 class="section-label mb-3">État civil</h2>
+        {% if voit_infos_personnelles %}
+        <dl class="space-y-2 text-sm">
+            <div class="flex justify-between gap-2">
+                <dt class="text-slate-500">Nom</dt>
+                <dd class="font-medium text-slate-800 text-right">{{ fiche.nom }}</dd>
+            </div>
+            <div class="flex justify-between gap-2">
+                <dt class="text-slate-500">Post-nom</dt>
+                <dd class="font-medium text-slate-800 text-right">{{ fiche.post_nom|default:"—" }}</dd>
+            </div>
+            <div class="flex justify-between gap-2">
+                <dt class="text-slate-500">Prénom</dt>
+                <dd class="font-medium text-slate-800 text-right">{{ fiche.prenom|default:"—" }}</dd>
+            </div>
+            <div class="flex justify-between gap-2">
+                <dt class="text-slate-500">Sexe</dt>
+                <dd class="font-medium text-slate-800 text-right">{{ fiche.get_sexe_display }}</dd>
+            </div>
+            <div class="flex justify-between gap-2">
+                <dt class="text-slate-500">Date de naissance</dt>
+                <dd class="font-medium text-slate-800 text-right">{{ fiche.date_naissance|default:"—" }}</dd>
+            </div>
+            <div class="flex justify-between gap-2">
+                <dt class="text-slate-500">Lieu de naissance</dt>
+                <dd class="font-medium text-slate-800 text-right">{{ fiche.lieu_naissance|default:"—" }}</dd>
+            </div>
+            <div class="flex justify-between gap-2">
+                <dt class="text-slate-500">Filiation (père)</dt>
+                <dd class="font-medium text-slate-800 text-right">{{ fiche.filiation_pere|default:"—" }}</dd>
+            </div>
+            <div class="flex justify-between gap-2">
+                <dt class="text-slate-500">Filiation (mère)</dt>
+                <dd class="font-medium text-slate-800 text-right">{{ fiche.filiation_mere|default:"—" }}</dd>
+            </div>
+        </dl>
+        <h3 class="section-label mt-4 mb-1">Adresse du domicile</h3>
+        <p class="text-sm text-slate-700 whitespace-pre-line">{{ fiche.adresse_domicile|default:"—" }}</p>
+        {% else %}
+        <dl class="space-y-2 text-sm mb-3">
+            <div class="flex justify-between gap-2">
+                <dt class="text-slate-500">Sexe</dt>
+                <dd class="font-medium text-slate-800 text-right">{{ fiche.get_sexe_display }}</dd>
+            </div>
+        </dl>
+        <p class="alert-restricted">
+            <i data-lucide="lock" class="w-3.5 h-3.5 shrink-0"></i>
+            Filiation et adresse restreintes — visibles uniquement par l'OPJ ayant créé cette fiche ou un dossier associé, ou un OPJ autorisé.
+        </p>
+        {% endif %}
+    </div>
+</div>
+
+<div class="card p-5">
+    <h2 class="section-label mb-4">Dossiers liés</h2>
+
+    <div class="grid sm:grid-cols-2 gap-4">
+        {% for dossier in dossiers %}
+        <a href="{% url 'sigaj:dossier_detail' case_uuid=dossier.case_uuid %}"
+           class="card card--interactive block p-4">
+            <div class="flex items-start justify-between gap-2 mb-1">
+                <span class="font-mono text-xs text-slate-500">{{ dossier.case_uuid }}</span>
+                <span class="shrink-0 inline-flex px-2 py-0.5 rounded-full text-xs font-semibold
+                    {% if dossier.statut == 'ouvert' %}bg-blue-100 text-blue-700
+                    {% elif dossier.statut == 'instruction' %}bg-yellow-100 text-yellow-800
+                    {% elif dossier.statut == 'juge' %}bg-green-100 text-green-700
+                    {% elif dossier.statut == 'classe' %}bg-slate-200 text-slate-600
+                    {% endif %}">
+                    {{ dossier.get_statut_display }}
+                </span>
+            </div>
+            <p class="text-sm text-slate-600 mb-2">{{ dossier.nature_infraction|truncatewords:15 }}</p>
+            <p class="text-xs text-accent-blue font-medium">{{ dossier.jurisdiction.nom }}</p>
+        </a>
+        {% empty %}
+        <p class="text-slate-500 text-sm col-span-2">Aucun dossier n'est associé à cette fiche individuelle.</p>
+        {% endfor %}
+    </div>
+</div>
+
+{% endblock %}

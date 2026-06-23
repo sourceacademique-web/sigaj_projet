@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*.sqlite3
+.env
+venv/
+env/
+staticfiles/
+media/
+*.log
+
+# django-tailwind build tooling
+theme/static_src/node_modules/
+theme/static_src/.cache/
+
+.vscode/
+.idea/

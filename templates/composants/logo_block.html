@@ -1,0 +1,21 @@
+{% load static %}
+<div class="logo-block{% if on_dark %} logo-block--dark{% endif %}">
+    <div class="logo-block__emblem">
+        <img src="{% static 'img/logo-rdc.png' %}" alt="République Démocratique du Congo"
+             width="{{ size|default:46 }}" height="{{ size|default:46 }}">
+    </div>
+    <div class="rdc-tricolor-vertical" aria-hidden="true">
+        <span></span><span></span><span></span>
+    </div>
+    <div class="logo-block__text">
+        {% if on_dark %}
+        <p class="logo-block__subtitle">République Démocratique du Congo</p>
+        <p class="logo-block__title">{{ title|default:"Diagnostic Justice RDC" }}</p>
+        <p class="logo-block__tagline">{{ tagline|default:"SIGAJ · SIGM · Casier · SIGE" }}</p>
+        {% else %}
+        <p class="logo-block__subtitle">République Démocratique du Congo</p>
+        <p class="logo-block__title">{{ title|default:"Diagnostic Justice RDC" }}</p>
+        <p class="logo-block__tagline">{{ tagline|default:"SIGAJ · SIGM · Casier · SIGE" }}</p>
+        {% endif %}
+    </div>
+</div>

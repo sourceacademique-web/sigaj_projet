@@ -1,0 +1,309 @@
+{% load static tailwind_tags %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0095c9">
+    <link rel="icon" type="image/png" href="{% static 'img/logo-rdc.png' %}">
+    <title>{% block title %}Espace SIGAJ{% endblock %}</title>
+    {% tailwind_css %}
+    <link rel="stylesheet" href="{% static 'css/charte-graphique.css' %}">
+    <script src="{% static 'vendor/lucide.js' %}"></script>
+</head>
+<body class="sigaj-layout">
+
+<div id="sigaj-mobile-overlay"
+     onclick="document.getElementById('sigaj-sidebar').classList.remove('sigaj-sidebar-open'); this.classList.remove('active')"
+     class="fixed inset-0 bg-black/50 z-30 hidden"></div>
+
+<aside id="sigaj-sidebar" class="sigaj-sidebar">
+
+    <div class="sigaj-sidebar__header">
+        {% include "composants/logo_block.html" with size=42 title="Espace SIGAJ" tagline="Gestion des affaires judiciaires" %}
+    </div>
+
+    <div class="sigaj-sidebar__body">
+        <nav class="space-y-5">
+            {% if request.user.personnel or request.user.is_superuser %}
+            <div>
+                <p class="sigaj-nav-section-title">Mon activité</p>
+                <div class="space-y-1">
+                    <a href="{% url 'sigaj:mes_dossiers' %}"
+                       class="sigaj-nav-link {% if request.resolver_match.url_name == 'mes_dossiers' %}sigaj-nav-link--active{% endif %}">
+                        <i data-lucide="folder" class="w-4 h-4"></i> Mes dossiers
+                        {% if mes_interventions.dossiers_en_cours %}
+                        <span class="ml-auto inline-flex items-center justify-center min-w-[1.25rem] h-5 px-1 rounded-full text-[10px] font-bold bg-accent-blue text-white">{{ mes_interventions.dossiers_en_cours }}</span>
+                        {% endif %}
+                    </a>
+
+                    <button type="button" id="mes-interventions-toggle" aria-expanded="false"
+                            class="sigaj-nav-link w-full flex items-center gap-2 text-left">
+                        <i data-lucide="user-check" class="w-4 h-4"></i>
+                        <span class="flex-1">Mes interventions</span>
+                        <i data-lucide="chevron-down" class="w-4 h-4 shrink-0" id="mes-interventions-chevron" style="transition: transform .2s ease;"></i>
+                    </button>
+
+                    <div id="mes-interventions-panel" class="hidden pl-6 space-y-1">
+                        <div id="mes-interventions-skeleton" class="hidden space-y-2 py-2">
+                            <div class="h-3 rounded bg-slate-200 animate-pulse w-3/4"></div>
+                            <div class="h-3 rounded bg-slate-200 animate-pulse w-1/2"></div>
+                            <div class="h-3 rounded bg-slate-200 animate-pulse w-2/3"></div>
+                            <p class="text-xs text-slate-400 italic">Récupération de vos dossiers…</p>
+                        </div>
+                        <div id="mes-interventions-contenu" class="space-y-1">
+                            <a href="{% url 'sigaj:mes_dossiers' %}?actif=1"
+                               class="sigaj-nav-link text-sm flex items-center gap-2 rounded-md border-l-2 border-green-400 bg-green-50">
+                                <span class="w-1.5 h-1.5 rounded-full bg-green-500 inline-block shrink-0"></span>
+                                <span class="flex-1">Dossiers en cours</span>
+                                <span class="text-xs text-slate-400">{{ mes_interventions.dossiers_en_cours|default:0 }}</span>
+                            </a>
+                            <a href="{% url 'sigaj:mes_interventions' %}?vue=scelles"
+                               class="sigaj-nav-link text-sm flex items-center gap-2 text-slate-500 rounded-md border-l-2 border-violet-300 bg-violet-50">
+                                <span class="w-1.5 h-1.5 rounded-full bg-violet-400 inline-block shrink-0"></span>
+                                <span class="flex-1">Actes scellés</span>
+                                <span class="text-xs text-slate-400">{{ mes_interventions.actes_scelles|default:0 }}</span>
+                            </a>
+                            <a href="{% url 'sigaj:mon_registre' %}" class="sigaj-nav-link text-sm">
+                                Historique d'accès
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+
+            {% if request.user.is_superuser or request.user.personnel.role != 'agent_terrain' and request.user.personnel.role != 'greffier' and request.user.personnel.role != 'magistrat_siege' %}
+            <div>
+                <p class="sigaj-nav-section-title">Dossiers</p>
+                <div class="space-y-1">
+                    <a href="{% url 'sigaj:dossier_list' %}"
+                       class="sigaj-nav-link {% if request.resolver_match.url_name == 'dossier_list' %}sigaj-nav-link--active{% endif %}">
+                        <i data-lucide="folder" class="w-4 h-4"></i> Tous les dossiers
+                    </a>
+                    {% if request.user.is_superuser or request.user.personnel.role == 'opj' or request.user.personnel.role == 'greffier' %}
+                    <a href="{% url 'sigaj:dossier_create' %}"
+                       class="sigaj-nav-link {% if request.resolver_match.url_name == 'dossier_create' %}sigaj-nav-link--active{% endif %}">
+                        <i data-lucide="folder-plus" class="w-4 h-4"></i> Nouveau dossier
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div>
+                <p class="sigaj-nav-section-title">Fiches individuelles</p>
+                <div class="space-y-1">
+                    <a href="{% url 'sigaj:fiche_individu_list' %}"
+                       class="sigaj-nav-link {% if request.resolver_match.url_name == 'fiche_individu_list' %}sigaj-nav-link--active{% endif %}">
+                        <i data-lucide="users" class="w-4 h-4"></i> Toutes les fiches
+                    </a>
+                    {% if request.user.is_superuser or request.user.personnel.role == 'opj' or request.user.personnel.role == 'greffier' %}
+                    <a href="{% url 'sigaj:fiche_individu_create' %}"
+                       class="sigaj-nav-link {% if request.resolver_match.url_name == 'fiche_individu_create' %}sigaj-nav-link--active{% endif %}">
+                        <i data-lucide="user-plus" class="w-4 h-4"></i> Nouvelle fiche
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+            {% endif %}
+
+            {% if request.user.is_superuser or request.user.personnel.role == 'agent_terrain' or request.user.personnel.role == 'opj' %}
+            <div>
+                <p class="sigaj-nav-section-title">Terrain</p>
+                <div class="space-y-1">
+                    <a href="{% url 'sigaj:recherche_individus' %}"
+                       class="sigaj-nav-link {% if request.resolver_match.url_name == 'recherche_individus' %}sigaj-nav-link--active{% endif %}">
+                        <i data-lucide="search" class="w-4 h-4"></i> Rechercher un individu
+                    </a>
+                    <a href="{% url 'sigaj:verification_mandat' %}"
+                       class="sigaj-nav-link {% if request.resolver_match.url_name == 'verification_mandat' %}sigaj-nav-link--active{% endif %}">
+                        <i data-lucide="shield-alert" class="w-4 h-4"></i> Vérification rapide
+                    </a>
+                </div>
+            </div>
+            {% endif %}
+
+            {% if request.user.is_superuser or request.user.personnel.role == 'magistrat_parquet' %}
+            <div>
+                <p class="sigaj-nav-section-title">Magistrat du Parquet</p>
+                <div class="space-y-1">
+                    <a href="{% url 'sigaj:magistrat_dashboard' %}"
+                       class="sigaj-nav-link {% if request.resolver_match.url_name == 'magistrat_dashboard' %}sigaj-nav-link--active{% endif %}">
+                        <i data-lucide="gavel" class="w-4 h-4"></i> Tableau de bord — Poursuite
+                    </a>
+                </div>
+            </div>
+            {% endif %}
+
+            {% if request.user.is_superuser or request.user.personnel.role == 'magistrat_siege' %}
+            <div>
+                <p class="sigaj-nav-section-title">Magistrat du Siège — Juge</p>
+                <div class="space-y-1">
+                    <a href="{% url 'sigaj:juge_dashboard' %}"
+                       class="sigaj-nav-link {% if request.resolver_match.url_name == 'juge_dashboard' %}sigaj-nav-link--active{% endif %}">
+                        <i data-lucide="home" class="w-4 h-4"></i> Tableau de bord du Siège
+                    </a>
+                    <a href="{% url 'sigaj:juge_role_audience' %}"
+                       class="sigaj-nav-link {% if request.resolver_match.url_name == 'juge_role_audience' %}sigaj-nav-link--active{% endif %}">
+                        <i data-lucide="calendar" class="w-4 h-4"></i> Rôles d'audience
+                    </a>
+                    <a href="{% url 'sigaj:juge_cabinet_deliberer' %}"
+                       class="sigaj-nav-link {% if request.resolver_match.url_name == 'juge_cabinet_deliberer' %}sigaj-nav-link--active{% endif %}">
+                        <i data-lucide="book-open" class="w-4 h-4"></i> Cabinet de délibéré
+                    </a>
+                </div>
+            </div>
+
+            <div>
+                <p class="sigaj-nav-section-title">Sécurité &amp; Validation</p>
+                <div class="space-y-1">
+                    <a href="{% url 'sigaj:juge_chambre_signature' %}"
+                       class="sigaj-nav-link {% if request.resolver_match.url_name == 'juge_chambre_signature' %}sigaj-nav-link--active{% endif %}">
+                        <i data-lucide="lock" class="w-4 h-4"></i> Chambre de signature
+                    </a>
+                    <a href="{% url 'sigaj:juge_mon_registre' %}"
+                       class="sigaj-nav-link {% if request.resolver_match.url_name == 'juge_mon_registre' %}sigaj-nav-link--active{% endif %}">
+                        <i data-lucide="eye" class="w-4 h-4"></i> Mon registre
+                    </a>
+                </div>
+            </div>
+
+            <div>
+                <p class="sigaj-nav-section-title">Interopérabilité</p>
+                <div class="space-y-1">
+                    <a href="{% url 'sigaj:juge_passerelles' %}"
+                       class="sigaj-nav-link {% if request.resolver_match.url_name == 'juge_passerelles' %}sigaj-nav-link--active{% endif %}">
+                        <i data-lucide="git-branch" class="w-4 h-4"></i> Suivi interconnexion
+                    </a>
+                </div>
+            </div>
+            {% endif %}
+
+            {% if request.user.is_superuser or request.user.personnel.role == 'greffier' %}
+            <div>
+                <p class="sigaj-nav-section-title">Greffier — Opérationnel</p>
+                <div class="space-y-1">
+                    <a href="{% url 'sigaj:greffier_dashboard' %}"
+                       class="sigaj-nav-link {% if request.resolver_match.url_name == 'greffier_dashboard' %}sigaj-nav-link--active{% endif %}">
+                        <i data-lucide="home" class="w-4 h-4"></i> Tableau de bord
+                    </a>
+                    <a href="{% url 'sigaj:greffier_role_audience' %}"
+                       class="sigaj-nav-link {% if request.resolver_match.url_name == 'greffier_role_audience' %}sigaj-nav-link--active{% endif %}">
+                        <i data-lucide="calendar" class="w-4 h-4"></i> Rôle d'audience
+                    </a>
+                    <a href="{% url 'sigaj:greffier_salle_audition' %}"
+                       class="sigaj-nav-link {% if request.resolver_match.url_name == 'greffier_salle_audition' %}sigaj-nav-link--active{% endif %}">
+                        <i data-lucide="file-edit" class="w-4 h-4"></i> Salle d'audition
+                    </a>
+                </div>
+            </div>
+
+            <div>
+                <p class="sigaj-nav-section-title">Sécurité &amp; Validation</p>
+                <div class="space-y-1">
+                    <a href="{% url 'sigaj:greffier_coffre_signatures' %}"
+                       class="sigaj-nav-link {% if request.resolver_match.url_name == 'greffier_coffre_signatures' %}sigaj-nav-link--active{% endif %}">
+                        <i data-lucide="lock" class="w-4 h-4"></i> Coffre-fort des signatures
+                    </a>
+                    <a href="{% url 'sigaj:greffier_mon_registre' %}"
+                       class="sigaj-nav-link {% if request.resolver_match.url_name == 'greffier_mon_registre' %}sigaj-nav-link--active{% endif %}">
+                        <i data-lucide="eye" class="w-4 h-4"></i> Mon registre
+                    </a>
+                </div>
+            </div>
+
+            <div>
+                <p class="sigaj-nav-section-title">Interopérabilité &amp; Finances</p>
+                <div class="space-y-1">
+                    <a href="{% url 'sigaj:greffier_caisse_numerique' %}"
+                       class="sigaj-nav-link {% if request.resolver_match.url_name == 'greffier_caisse_numerique' %}sigaj-nav-link--active{% endif %}">
+                        <i data-lucide="banknote" class="w-4 h-4"></i> Caisse numérique
+                    </a>
+                    <a href="{% url 'sigaj:greffier_passerelles' %}"
+                       class="sigaj-nav-link {% if request.resolver_match.url_name == 'greffier_passerelles' %}sigaj-nav-link--active{% endif %}">
+                        <i data-lucide="git-branch" class="w-4 h-4"></i> Passerelles (SIGE &amp; Casier)
+                    </a>
+                </div>
+            </div>
+
+            <div>
+                <p class="sigaj-nav-section-title">Résilience</p>
+                <div class="space-y-1">
+                    <a href="{% url 'sigaj:greffier_moniteur_synchro' %}"
+                       class="sigaj-nav-link {% if request.resolver_match.url_name == 'greffier_moniteur_synchro' %}sigaj-nav-link--active{% endif %}">
+                        <i data-lucide="radio" class="w-4 h-4"></i> Moniteur de synchro
+                    </a>
+                </div>
+            </div>
+            {% endif %}
+        </nav>
+    </div>
+
+    <div class="sigaj-sidebar__footer">
+        <p class="section-label mb-1">Connecté</p>
+        <p class="font-bold leading-tight text-sm truncate">{{ request.user.personnel.nom_complet|default:request.user.username }}</p>
+        <p class="text-xs text-slate-400 mb-3 truncate">{{ request.user.personnel.get_role_display }} · {{ request.user.personnel.institution.nom }}</p>
+        <form method="post" action="{% url 'sigaj:logout' %}">
+            {% csrf_token %}
+            <button type="submit" class="sigaj-nav-link w-full text-left">
+                <i data-lucide="log-out" class="w-4 h-4"></i> Déconnexion
+            </button>
+        </form>
+    </div>
+</aside>
+
+<main class="sigaj-main">
+    <div class="sigaj-main__content">
+        {% if messages %}
+        <div class="mb-6 space-y-2">
+            {% for message in messages %}
+            <div class="{% if message.tags == 'success' %}alert-success{% else %}alert-error{% endif %}">
+                {{ message }}
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        {% block sigaj_content %}{% endblock %}
+    </div>
+</main>
+
+<script>
+    try { if (window.lucide) lucide.createIcons(); } catch (e) {}
+</script>
+<script>
+(function () {
+    var toggle = document.getElementById('mes-interventions-toggle');
+    var panel = document.getElementById('mes-interventions-panel');
+    var chevron = document.getElementById('mes-interventions-chevron');
+    var skeleton = document.getElementById('mes-interventions-skeleton');
+    var contenu = document.getElementById('mes-interventions-contenu');
+    if (!toggle || !panel) return;
+    var dejaCharge = false;
+
+    toggle.addEventListener('click', function () {
+        var estFerme = panel.classList.contains('hidden');
+        if (!estFerme) {
+            panel.classList.add('hidden');
+            chevron.style.transform = '';
+            toggle.setAttribute('aria-expanded', 'false');
+            return;
+        }
+        panel.classList.remove('hidden');
+        chevron.style.transform = 'rotate(180deg)';
+        toggle.setAttribute('aria-expanded', 'true');
+        if (dejaCharge) return;
+        contenu.classList.add('hidden');
+        skeleton.classList.remove('hidden');
+        window.setTimeout(function () {
+            skeleton.classList.add('hidden');
+            contenu.classList.remove('hidden');
+            contenu.classList.add('sigaj-fade-in');
+            dejaCharge = true;
+        }, 500);
+    });
+})();
+</script>
+{% include "sigaj/_geoloc_audit.html" %}
+</body>
+</html>

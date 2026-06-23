@@ -1,0 +1,53 @@
+{% extends "sigaj/base_sigaj.html" %}
+
+{% block title %}Fiches individuelles — SIGAJ{% endblock %}
+
+{% block sigaj_content %}
+
+<div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+    <div>
+        <h1 class="text-2xl sm:text-3xl font-bold text-brand mb-1">Fiches individuelles</h1>
+        <p class="text-slate-600">{{ fiches|length }} fiche{{ fiches|length|pluralize }} trouvée{{ fiches|length|pluralize }}.</p>
+    </div>
+    {% if request.user.is_superuser or request.user.personnel.role == 'opj' or request.user.personnel.role == 'greffier' %}
+    <a href="{% url 'sigaj:fiche_individu_create' %}" class="btn btn--secondary flex items-center gap-2">
+        <i data-lucide="plus" class="w-4 h-4"></i> Nouvelle fiche
+    </a>
+    {% endif %}
+</div>
+
+<form method="get" class="card p-4 mb-8 flex flex-wrap gap-3 sigaj-form">
+    <input type="text" name="q" value="{{ q|default:'' }}" placeholder="Rechercher par nom, post-nom ou NIN…"
+           class="rounded-md text-sm py-2 flex-1 min-w-[200px]">
+    <button type="submit" class="btn btn--secondary">
+        Rechercher
+    </button>
+    {% if q %}
+    <a href="{% url 'sigaj:fiche_individu_list' %}" class="link-reset">
+        <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Réinitialiser
+    </a>
+    {% endif %}
+</form>
+
+<div class="grid sm:grid-cols-2 gap-4">
+    {% for fiche in fiches %}
+    <a href="{% url 'sigaj:fiche_individu_detail' pk=fiche.pk %}"
+       class="card card--interactive block p-5">
+        <div class="flex items-start justify-between gap-2 mb-2">
+            <h2 class="font-medium text-slate-800">{{ fiche.nom }} {{ fiche.post_nom }} {{ fiche.prenom }}</h2>
+            <span class="shrink-0 inline-flex px-2 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600">
+                {{ fiche.get_sexe_display }}
+            </span>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 text-xs text-slate-400">
+            <span class="font-mono">{{ fiche.nin }}</span>
+            <span>·</span>
+            <span>{{ fiche.date_naissance|default:"Date de naissance inconnue" }}</span>
+        </div>
+    </a>
+    {% empty %}
+    <p class="text-slate-500 col-span-2">Aucune fiche individuelle ne correspond à cette recherche.</p>
+    {% endfor %}
+</div>
+
+{% endblock %}

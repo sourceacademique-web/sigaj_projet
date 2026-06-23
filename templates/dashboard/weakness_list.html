@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% load dashboard_extras %}
+
+{% block title %}Faiblesses — Diagnostic Justice RDC{% endblock %}
+
+{% block content %}
+
+<h1 class="text-2xl sm:text-3xl font-bold text-[#0a2540] mb-2">Toutes les faiblesses</h1>
+<p class="text-slate-600 mb-8">{{ weaknesses|length }} faiblesse{{ weaknesses|length|pluralize }} recensée{{ weaknesses|length|pluralize }}, tous systèmes confondus.</p>
+
+<form method="get" class="bg-white rounded-xl shadow-sm border border-slate-200 p-4 mb-8 grid sm:grid-cols-4 gap-3">
+    <select name="systeme" class="rounded-md border-slate-300 text-sm py-2" onchange="this.form.submit()">
+        <option value="">Tous les systèmes</option>
+        {% for system in systems %}
+        <option value="{{ system.app_label }}" {% if system.app_label == selected_system %}selected{% endif %}>{{ system.name }}</option>
+        {% endfor %}
+    </select>
+
+    <select name="categorie" class="rounded-md border-slate-300 text-sm py-2" onchange="this.form.submit()">
+        <option value="">Toutes les catégories</option>
+        {% for category in categories %}
+        <option value="{{ category.slug }}" {% if category.slug == selected_category %}selected{% endif %}>{{ category.title }}</option>
+        {% endfor %}
+    </select>
+
+    <select name="severite" class="rounded-md border-slate-300 text-sm py-2" onchange="this.form.submit()">
+        <option value="">Toutes les sévérités</option>
+        {% for severity in severities %}
+        <option value="{{ severity }}" {% if severity == selected_severity %}selected{% endif %}>{{ severity }}</option>
+        {% endfor %}
+    </select>
+
+    <a href="{% url 'dashboard:weakness_list' %}" class="text-sm text-[#0095c9] self-center hover:underline flex items-center gap-1">
+        <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Réinitialiser les filtres
+    </a>
+</form>
+
+<div class="grid sm:grid-cols-2 gap-4">
+    {% for weakness in weaknesses %}
+    <a href="{% url 'dashboard:weakness_detail' app_label=weakness.app_label pk=weakness.pk %}"
+       class="block bg-white rounded-lg border border-slate-200 p-5 hover:border-[#0095c9]/40 hover:shadow-sm transition-all">
+        <div class="flex items-start justify-between gap-2 mb-2">
+            <h2 class="font-medium text-slate-800">{{ weakness.title }}</h2>
+            <span class="shrink-0 inline-flex px-2 py-0.5 rounded-full text-xs font-semibold {{ weakness.severity|format_severity }}">
+                {{ weakness.severity }}
+            </span>
+        </div>
+        <p class="text-sm text-slate-500 mb-3">{{ weakness.description|truncatewords:20 }}</p>
+        <div class="flex items-center gap-2 text-xs text-slate-400">
+            <span class="font-medium text-[#00688f]">{{ weakness.system.name }}</span>
+            <span>·</span>
+            <span>{{ weakness.category.title }}</span>
+        </div>
+    </a>
+    {% empty %}
+    <p class="text-slate-500 col-span-2">Aucune faiblesse ne correspond à ces filtres.</p>
+    {% endfor %}
+</div>
+
+{% endblock %}

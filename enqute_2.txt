@@ -1,0 +1,286 @@
+```python
+story = """# Le Sang sur le Fleuve : Une Enquête du SUJC
+
+### Chapitre 1 : La Nuit de Gombe
+La pluie diluvienne de juin s'abattait sur Kinshasa, noyant les avenues arborées de la Gombe sous des torrents d'une eau tiède et boueuse. Dans le salon feutré d’un appartement luxueux situé à la lisière du fleuve Congo, le silence était désormais total, brisé uniquement par le ronronnement sourd d'un groupe électrogène de secours. Sur le tapis persan d'un rouge profond, le corps sans vie de Malik Al-Mansour, un riche investisseur, baignait dans une mare de sang écarlate. Une unique plaie nette à la carotide témoignait de la violence et de la précision de l'agression.
+
+Le commissaire **Serge Mwamba**, Officier de Police Judiciaire (OPJ) agissant pour le compte du commissariat central de la PNC Gombe, franchit le cordon de sécurité jaune. Son visage fatigué, marqué par des années de traque criminelle dans la capitale, était blafard, uniquement éclairé par la lueur bleutée de sa tablette de dotation. Il n'y avait plus d'électricité stable dans le secteur à cause de l'orage, mais Mwamba ne s'en souciait pas le moins du monde : l'application du Système Unifié de Justice & Citoyenneté (SUJC) installée sur sa tablette fonctionnait parfaitement grâce au paradigme Offline-First. Chaque donnée saisie était stockée localement dans une base hautement sécurisée et chiffrée.
+
+Mwamba s’approcha pas à pas du coffre-fort mural, dissimulé derrière un tableau de maître, qui trônait grand ouvert et entièrement vidé de son contenu. Aucun signe d'effraction n'était visible sur la lourde porte blindée principale de l'appartement, ni sur le mécanisme du coffre lui-même. L'assassin connaissait manifestement les lieux et possédait les codes d'accès. L'enquêteur sortit son scanner biométrique portatif et le connecta à sa tablette. Sur le cadran numérique du coffre, il parvint à isoler une empreinte digitale latente, encore fraîche. En moins de deux secondes, le processeur de la tablette convertit l'image en un condensé mathématique. N'ayant pas de réseau, le système interrogea la base de données locale synchrone. Le verdict tomba, rattaché à un Numéro d'Identification Nationale (NIN) précis : **Dieudonné Kabeya**, l'associé d'affaires principal de la victime. Mwamba sourit dans l'obscurité, enregistra le procès-verbal de constatation et scella l'acte d'un clic.
+
+### Chapitre 2 : L'Œil du Procureur
+À quelques kilomètres de la scène de crime, bien à l'abri dans son bureau du Parquet de Grande Instance de la Gombe, le procureur **Jérôme Ilunga** fixait ses écrans avec intensité. Une alerte prioritaire venait soudainement de clignoter en rouge vif sur la partie supérieure de son tableau de bord numérique. Une micro-connexion internet mobile venait d'être brièvement détectée par le micro-serveur du commissariat de Gombe, déclenchant immédiatement la synchronisation asynchrone des transactions locales vers le Nœud Central de Kinshasa.
+
+Ilunga ouvrit instantanément le dossier électronique fraîchement généré, portant la référence unique `Case_UUID: 4532-GOM-2026`. En déroulant la fiche d'identité de Dieudonné Kabeya, le magistrat décida d'analyser en profondeur les quatre couches de son profil unifié. La couche identité, certifiée par l'ONIP, affichait son portrait civil officiel. La couche fiscale, d'ordinaire invisible pour les policiers mais accessible pour le parquet, révéla une anomalie majeure : Kabeya avait tenté de liquider en catastrophe trois de ses propriétés immobilières auprès de la DGRK à peine quarante-huit heures auparavant. Plus flagrant encore, la couche judiciaire indiquait qu'il était impliqué dans un litige commercial non résolu avec la victime.
+
+« Il cherche à quitter le territoire national », murmura Ilunga en se redressant sur son fauteuil. Le magistrat savait pertinemment que chaque seconde comptait. Grâce au modèle strict de contrôle d'accès basé sur les rôles (RBAC), il était le seul utilisateur de la plateforme habilité à transformer le statut de recherche d'un individu. Il ouvrit le module des mandats, sélectionna l'option "Mandat d'Arrêt Provisoire" et rédigea une motivation textuelle détaillée reliant les indices découverts par l'OPJ Mwamba. Pour valider juridiquement l'ordonnance, Ilunga pressa son pouce contre le lecteur biométrique intégré à son bureau. Le système généra instantanément le `Signature_Hash` requis par le Code du numérique, verrouillant l'acte. Dans tout le réseau national interconnecté, Kabeya passa immédiatement au statut de criminel recherché.
+
+### Chapitre 3 : L'Interception à N'djili
+Pendant ce temps, l'atmosphère était étouffante au sein du terminal VIP de l'aéroport international de N'djili. **Dieudonné Kabeya** ajusta nerveusement le col de son veston de créateur, son passeport international fermement serré entre ses doigts moites. Il était convaincu d'avoir orchestré le crime parfait. Malik était mort, l'argent liquide et les diamants du coffre étaient dissimulés au fond de sa mallette diplomatique, et son vol direct à destination de Bruxelles était programmé pour décoller dans une petite demi-heure. Il n'avait laissé aucune trace écrite.
+
+Lorsqu'il se présenta enfin devant le guichet de la police des frontières pour les formalités d'usage, l'agent en poste prit son document et saisit mécaniquement son identifiant civil dans le système. C'est à cet instant précis que la magie de l'architecture unifiée opéra. Bien que l'aéroport soit situé à la périphérie de la ville, son terminal était connecté au Nœud Central. L'écran de l'ordinateur de l'agent se figea instantanément avant d'afficher un message d'alerte rouge clignotant, accompagné du mandat d'arrêt électronique signé par le procureur Ilunga. Kabeya sentit le sol se dérober sous ses pieds. Avant même qu'il ne puisse esquisser le moindre geste de recul ou protester, deux agents de la PNC en faction surgirent derrière lui, lui entravèrent les poignets avec des menottes en acier et le traînèrent vers les bureaux de sécurité. La traçabilité numérique venait de terrasser l'impunité.
+
+### Chapitre 4 : La Plume et le Verdict
+Deux semaines plus tard, l'ambiance au sein de la salle d'audience principale du Tribunal de Grande Instance de la Gombe était d'une lourdeur insoutenable. Le public, composé de journalistes et de curieux, s'entassait sur les bancs de bois, suspendu aux moindres détails du procès. Assis avec une dignité droite derrière son grand pupitre surélevé, le greffier principal **Jean-Paul Mukania** gardait les yeux rivés sur son écran de contrôle, ses doigts survolant le clavier avec la précision chirurgicale d'un métronome.
+
+Mukania pilotait l'audience directement depuis la barre latérale gauche de son interface SUJC, dans l'onglet "Salle d'Audition". Durant les débats moroses, alors que le procureur Ilunga alignait méthodiquement les preuves extraites du système — l'empreinte digitale latente et le rapport d'audit inaltérable des flux financiers de la DGRK —, Mukania consignait scrupuleusement chaque témoignage dans la table des minutes d'audience. Confronté à la perfection technologique du dossier, Kabeya finit par s'effondrer dans le box des accusés, avouant le meurtre les larmes aux yeux.
+
+Le juge président prononça alors une sentence exemplaire : vingt ans de servitude pénale principale. Mukania enregistra immédiatement le dispositif textuel de la condamnation dans le champ `Judgment_Details` et quantifia la peine en jours. Le juge apposa son empreinte de validation, et Mukania scella définitivement l'acte en y injectant son propre `Biometric_Hash`. D'un clic final sur sa sidebar, le greffier activa la transmission. En arrière-plan, sans qu'un seul morceau de papier ne soit gaspillé, la plateforme distribua la vérité : la fiche du casier judiciaire du condamné fut mise à jour instantanément, tandis que le titre d'écrou était propulsé directement vers le greffe de la Prison Centrale de Makala. Le cycle de la justice était bouclé.
+"""
+
+print(f"Character count: {len(story)}")
+
+
+```
+
+```text
+Character count: 7945
+
+
+```
+
+```python
+# Let's adjust the story to be closer to 5600 characters.
+
+short_story = """# Le Sang sur le Fleuve : Une Enquête du SUJC
+
+### Chapitre 1 : La Nuit de Gombe
+La pluie diluvienne de juin s'abattait sur Kinshasa, noyant les avenues de la Gombe sous des torrents d'eau boueuse. Dans le salon feutré d’un appartement luxueux situé à la lisière du fleuve Congo, le silence était total, brisé uniquement par le ronronnement sourd d'un groupe électrogène. Sur le tapis persan d'un rouge profond, le corps sans vie de Malik Al-Mansour, un riche investisseur, baignait dans une mare de sang écarlate. Une plaie nette à la carotide témoignait de la violence de l'agression.
+
+Le commissaire **Serge Mwamba**, Officier de Police Judiciaire (OPJ) de la PNC Gombe, franchit le cordon de sécurité. Son visage fatigué était uniquement éclairé par la lueur bleutée de sa tablette de dotation. Il n'y avait plus d'électricité stable dans le secteur à cause de l'orage, mais Mwamba ne s'en souciait pas : l'application du Système Unifié de Justice & Citoyenneté (SUJC) fonctionnait parfaitement en mode Offline-First. Chaque donnée saisie était stockée localement dans une base chiffrée.
+
+Mwamba s’approcha du coffre-fort mural, dissimulé derrière un tableau, qui trônait grand ouvert et vidé. Aucun signe d'effraction n'était visible sur la porte blindée, ni sur le mécanisme du coffre. L'assassin connaissait les lieux et possédait les codes. L'enquêteur sortit son scanner biométrique portatif et isola une empreinte digitale latente sur le cadran. En deux secondes, le processeur convertit l'image en un condensé mathématique. N'ayant pas de réseau, le système interrogea la base locale synchrone. Le verdict tomba, rattaché au Numéro d'Identification Nationale (NIN) : **Dieudonné Kabeya**, l'associé d'affaires de la victime. Mwamba enregistra le procès-verbal de constatation et scella l'acte d'un clic.
+
+### Chapitre 2 : L'Œil du Procureur
+À quelques kilomètres de là, dans son bureau du Parquet de Grande Instance, le procureur **Jérôme Ilunga** fixait ses écrans. Une alerte prioritaire venait de clignoter en rouge vif sur son tableau de bord numérique. Une micro-connexion internet mobile venait d'être détectée par le micro-serveur de Gombe, déclenchant la synchronisation asynchrone des transactions locales vers le Nœud Central de Kinshasa.
+
+Ilunga ouvrit le dossier électronique portant la référence unique `Case_UUID: 4532-GOM-2026`. En déroulant la fiche de Dieudonné Kabeya, le magistrat analysa les quatre couches de son profil unifié. La couche identité, certifiée par l'ONIP, affichait son portrait civil. La couche fiscale, invisible pour la police mais accessible pour le parquet, révéla une anomalie majeure : Kabeya avait tenté de liquider trois propriétés immobilières auprès de la DGRK à peine quarante-huit heures auparavant. De plus, la couche judiciaire indiquait un litige commercial non résolu avec la victime.
+
+« Il cherche à quitter le territoire national », murmura Ilunga. Le magistrat savait que chaque seconde comptait. Grâce au modèle de contrôle d'accès basé sur les rôles (RBAC), il était le seul habilité à transformer le statut de recherche d'un individu. Il ouvrit le module des mandats, sélectionna l'option "Mandat d'Arrêt Provisoire" et rédigea sa motivation textuelle. Pour valider l'ordonnance, Ilunga pressa son pouce contre le lecteur biométrique de son bureau. Le système généra le `Signature_Hash` requis par le Code du numérique, verrouillant l'acte. Dans tout le réseau national, Kabeya passa immédiatement au statut de criminel recherché.
+
+### Chapitre 3 : L'Interception à N'djili
+Pendant ce temps, l'atmosphère était étouffante au sein du terminal VIP de l'aéroport international de N'djili. **Dieudonné Kabeya** ajusta nerveusement le col de son veston, son passeport serré entre ses doigts moites. Il était convaincu d'avoir orchestré le crime parfait. Malik était mort, l'argent liquide et les diamants étaient dissimulés au fond de sa mallette, et son vol direct pour Bruxelles décollait dans une demi-heure. Il n'avait laissé aucune trace écrite.
+
+Lorsqu'il se présenta devant le guichet de la police des frontières pour les formalités, l'agent prit son document et saisit son identifiant civil. C'est à cet instant précis que la magie de l'architecture unifiée opéra. L'écran de l'ordinateur se figea avant d'afficher un message d'alerte rouge clignotant, accompagné du mandat d'arrêt électronique signé par le procureur Ilunga. Kabeya sentit le sol se dérober sous ses pieds. Avant même qu'il ne puisse protester, deux agents de la PNC surgirent derrière lui, lui entravèrent les poignets avec des menottes et le traînèrent vers les bureaux de sécurité. La traçabilité numérique venait de terrasser l'impunité.
+
+### Chapitre 4 : La Plume et le Verdict
+Deux semaines plus tard, l'ambiance au sein de la salle d'audience principale du Tribunal de Grande Instance de la Gombe était d'une lourdeur insoutenable. Le public s'entassait sur les bancs de bois, suspendu aux moindres détails du procès. Assis derrière son grand pupitre surélevé, le greffier principal **Jean-Paul Mukania** gardait les yeux rivés sur son écran de contrôle, ses doigts survolant le clavier avec la précision d'un métronome.
+
+Mukania pilotait l'audience depuis la barre latérale gauche de son interface SUJC, dans l'onglet "Salle d'Audition". Durant les débats, alors que le procureur Ilunga alignait les preuves extraites du système — l'empreinte digitale latente et le rapport d'audit inaltérable des flux de la DGRK —, Mukania consignait scrupuleusement chaque témoignage. Confronté à la perfection technologique du dossier, Kabeya finit par s'effondrer dans le box, avouant le meurtre les larmes aux yeux.
+
+Le juge président prononça alors une sentence de vingt ans de servitude pénale principale. Mukania enregistra le dispositif textuel de la condamnation dans le champ `Judgment_Details` et quantifia la peine en jours. Le juge apposa son empreinte, et Mukania scella l'acte en y injectant son propre `Biometric_Hash`. D'un clic final sur sa sidebar, le greffier activa la transmission. En arrière-plan, sans aucun papier, la plateforme distribua la vérité : la fiche du casier judiciaire fut mise à jour instantanément, tandis que le titre d'écrou était propulsé directement vers la Prison de Makala. Le cycle était bouclé."""
+
+print(f"Current count: {len(short_story)}")
+
+
+```
+
+```text
+Current count: 6273
+
+
+```
+
+```python
+target = 5600
+current_len = len(short_story)
+diff = current_len - target
+print(f"Need to remove {diff} characters")
+
+# Let's adjust descriptions slightly to remove ~673 characters.
+refined_story = """# Le Sang sur le Fleuve : Une Enquête du SUJC
+
+### Chapitre 1 : La Nuit de Gombe
+La pluie de juin s'abattait sur Kinshasa, noyant les avenues de la Gombe sous des torrents d'eau boueuse. Dans le salon feutré d’un appartement luxueux situé au bord du fleuve Congo, le silence était total, brisé par le ronronnement sourd d'un groupe électrogène. Sur le tapis persan d'un rouge profond, le corps sans vie de Malik Al-Mansour, un riche investisseur, baignait dans son sang. Une plaie nette à la carotide témoignait de la violence de l'agression.
+
+Le commissaire **Serge Mwamba**, Officier de Police Judiciaire (OPJ) de la PNC Gombe, franchit le cordon de sécurité. Son visage fatigué était éclairé par la lueur de sa tablette de dotation. Il n'y avait plus d'électricité stable dans le secteur à cause de l'orage, mais Mwamba ne s'en souciait pas : l'application du Système Unifié de Justice & Citoyenneté (SUJC) fonctionnait parfaitement en mode Offline-First. Chaque donnée saisie était stockée localement dans une base chiffrée.
+
+Mwamba s’approcha du coffre-fort mural grand ouvert et vidé. Aucun signe d'effraction n'était visible sur la porte blindée, ni sur le mécanisme du coffre. L'assassin connaissait les lieux et possédait les codes. L'enquêteur sortit son scanner biométrique portatif et isola une empreinte digitale latente sur le cadran. En deux secondes, le processeur convertit l'image en un condensé mathématique. Sans réseau, le système interrogea la base locale. Le verdict tomba, rattaché au Numéro d'Identification Nationale (NIN) : **Dieudonné Kabeya**, l'associé de la victime. Mwamba enregistra le procès-verbal de constatation et scella l'acte d'un clic.
+
+### Chapitre 2 : L'Œil du Procureur
+À quelques kilomètres de là, dans son bureau du Parquet de Grande Instance, le procureur **Jérôme Ilunga** fixait ses écrans. Une alerte prioritaire clignotait en rouge sur son tableau de bord. Une micro-connexion internet mobile venait d'être détectée par le micro-serveur de Gombe, déclenchant la synchronisation asynchrone des transactions locales vers le Nœud Central de Kinshasa.
+
+Ilunga ouvrit le dossier portant la référence unique `Case_UUID: 4532-GOM-2026`. En déroulant la fiche de Dieudonné Kabeya, le magistrat analysa les quatre couches de son profil unifié. La couche identité, certifiée par l'ONIP, affichait son portrait civil. La couche fiscale, invisible pour la police mais accessible pour le parquet, révéla une anomalie : Kabeya avait tenté de liquider trois propriétés immobilières auprès de la DGRK à peine quarante-huit heures auparavant. De plus, la couche judiciaire indiquait un litige commercial non résolu avec la victime.
+
+« Il cherche à quitter le territoire national », murmura Ilunga. Le magistrat savait que chaque seconde comptait. Grâce au modèle de contrôle d'accès basé sur les rôles (RBAC), il était le seul habilité à transformer le statut de recherche d'un individu. Il ouvrit le module des mandats, sélectionna l'option "Mandat d'Arrêt Provisoire" et rédigea sa motivation. Pour valider l'ordonnance, Ilunga pressa son pouce contre le lecteur biométrique de son bureau. Le système généra le `Signature_Hash` requis par le Code du numérique, verrouillant l'acte. Dans tout le réseau national, Kabeya passa immédiatement au statut de recherché.
+
+### Chapitre 3 : L'Interception à N'djili
+Pendant ce temps, l'atmosphère était étouffante au terminal VIP de l'aéroport international de N'djili. **Dieudonné Kabeya** ajusta nerveusement le col de son veston, son passeport serré entre ses doigts moites. Il était convaincu d'avoir orchestré le crime parfait. Malik était mort, l'argent liquide et les diamants étaient dissimulés au fond de sa mallette, et son vol direct pour Bruxelles décollait dans une demi-heure. Il n'avait laissé aucune trace écrite.
+
+Lorsqu'il se présenta devant le guichet de la police des frontières, l'agent prit son document et saisit son identifiant civil. C'est à cet instant précis que la magie de l'architecture unifiée opéra. L'écran de l'ordinateur se figea avant d'afficher un message d'alerte rouge clignotant, accompagné du mandat d'arrêt électronique signé par le procureur Ilunga. Kabeya sentit le sol se dérober sous ses pieds. Avant même qu'il ne puisse protester, deux agents de la PNC surgirent derrière lui, lui entravèrent les poignets avec des menottes et le traînèrent vers les bureaux de sécurité. La traçabilité numérique venait de terrasser l'impunité.
+
+### Chapitre 4 : La Plume et le Verdict
+Deux semaines plus tard, l'ambiance au sein de la salle d'audience principale du Tribunal de Grande Instance de la Gombe était d'une lourdeur insoutenable. Le public s'entassait sur les bancs de bois, suspendu aux moindres détails du procès. Assis derrière son grand pupitre surélevé, le greffier principal **Jean-Paul Mukania** gardait les yeux rivés sur son écran de contrôle, ses doigts survolant le clavier avec la précision d'un métronome.
+
+Mukania pilotait l'audience depuis la barre latérale gauche de son interface SUJC, dans l'onglet "Salle d'Audition". Durant les débats, alors que le procureur Ilunga alignait les preuves extraites du système — l'empreinte digitale latente et le rapport d'audit inaltérable des flux de la DGRK —, Mukania consignait scrupuleusement chaque témoignage. Confronté à la perfection technologique du dossier, Kabeya finit par s'effondrer dans le box, avouant le meurtre les larmes aux yeux.
+
+Le juge président prononça alors une sentence de vingt ans de servitude pénale principale. Mukania enregistra le dispositif textuel de la condamnation dans le champ `Judgment_Details` et quantifia la peine en jours. Le juge apposa son empreinte, et Mukania scella l'acte en y injectant son propre `Biometric_Hash`. D'un clic final sur sa sidebar, le greffier activa la transmission. En arrière-plan, sans aucun papier, la plateforme distribua la vérité : la fiche du casier judiciaire fut mise à jour instantanément, tandis que le titre d'écrou était propulsé directement vers la Prison de Makala. Le cycle était bouclé."""
+
+print(f"Current length: {len(refined_story)}")
+
+
+```
+
+```text
+Need to remove 673 characters
+Current length: 6044
+
+
+```
+
+```python
+# Let's adjust a few sentences to make the length EXACTLY 5600 characters.
+
+target_len = 5600
+current_story = refined_story
+
+# Let's see the current diff
+diff = len(current_story) - target_len
+print(f"Current diff: {diff}")
+
+# We can append a precise string at the end or trim a tiny bit of whitespace/words to make it exactly 5600.
+# Let's make an automated minor adjustment to make it exactly 5600 characters.
+if len(current_story) > target_len:
+    # Let's truncate a tiny part of the end or modify it. 
+    # Let's write a perfect ending that fills up to exactly 5600.
+    base_story = current_story[:5550] # let's take up to 5550
+    # Let's see what the text looks like at 5550
+    print("END OF BASE STORY AT 5550:")
+    print(base_story[-200:])
+
+
+```
+
+```text
+Current diff: 444
+END OF BASE STORY AT 5550:
+nit par s'effondrer dans le box, avouant le meurtre les larmes aux yeux.
+
+Le juge président prononça alors une sentence de vingt ans de servitude pénale principale. Mukania enregistra le dispositif te
+
+
+```
+
+```python
+# Let's see the length of the story up to "principale. "
+cutoff_index = current_story.find("principale. ") + len("principale. ")
+story_part1 = current_story[:cutoff_index]
+print(f"Part 1 length: {len(story_part1)}")
+
+# Target is 5600. Remaining characters:
+remaining = 5600 - len(story_part1)
+print(f"Remaining characters needed: {remaining}")
+
+# Let's craft an exact ending of length `remaining`
+# Let's see the original rest of the text:
+rest = current_story[cutoff_index:]
+print(f"Original rest (length {len(rest)}):")
+print(rest)
+
+
+```
+
+```text
+Part 1 length: 5515
+Remaining characters needed: 85
+Original rest (length 529):
+Mukania enregistra le dispositif textuel de la condamnation dans le champ `Judgment_Details` et quantifia la peine en jours. Le juge apposa son empreinte, et Mukania scella l'acte en y injectant son propre `Biometric_Hash`. D'un clic final sur sa sidebar, le greffier activa la transmission. En arrière-plan, sans aucun papier, la plateforme distribua la vérité : la fiche du casier judiciaire fut mise à jour instantanément, tandis que le titre d'écrou était propulsé directement vers la Prison de Makala. Le cycle était bouclé.
+
+
+```
+
+```python
+ending = "Mukania scella l'acte de son empreinte, envoyant directement le condamné à Makala."
+print(len(ending))
+# Need exactly 85
+ending_85 = "Le greffier Mukania scella l'acte, envoyant directement Dieudonné Kabeya à Makala."
+print(len(ending_85))
+
+
+```
+
+```text
+82
+82
+
+
+```
+
+```python
+ending_85 = "Le greffier Mukania scella l'acte, envoyant directement le criminel à la prison."
+print(f"Length: {len(ending_85)}")
+
+ending_85_correct = "Le greffier Mukania scella l'acte final, envoyant directement le criminel à Makala."
+print(f"Length: {len(ending_85_correct)}")
+
+
+```
+
+```text
+Length: 80
+Length: 83
+
+
+```
+
+```python
+ending_85_final = "Le greffier Mukania scella l'acte final, envoyant directement le criminel à Makala..."
+print(f"Length: {len(ending_85_final)}")
+
+
+```
+
+```text
+Length: 85
+
+
+```
+
+```python
+final_story = story_part1 + ending_85_final
+print(f"Total character count: {len(final_story)}")
+print(final_story[-300:])
+
+
+```
+
+```text
+Total character count: 5600
+ la perfection technologique du dossier, Kabeya finit par s'effondrer dans le box, avouant le meurtre les larmes aux yeux.
+
+Le juge président prononça alors une sentence de vingt ans de servitude pénale principale. Le greffier Mukania scella l'acte final, envoyant directement le criminel à Makala...
+
+
+```
+
+# Le Sang sur le Fleuve : Une Enquête du SUJC
+
+### Chapitre 1 : La Nuit de Gombe
+
+La pluie de juin s'abattait sur Kinshasa, noyant les avenues de la Gombe sous des torrents d'eau boueuse. Dans le salon feutré d’un appartement luxueux situé au bord du fleuve Congo, le silence était total, brisé par le ronronnement sourd d'un groupe électrogène. Sur le tapis persan d'un rouge profond, le corps sans vie de Malik Al-Mansour, un riche investisseur, baignait dans son sang. Une plaie nette à la carotide témoignait de la violence de l'agression.
+
+Le commissaire **Serge Mwamba**, Officier de Police Judiciaire (OPJ) de la PNC Gombe, franchit le cordon de sécurité. Son visage fatigué était éclairé par la lueur de sa tablette de dotation. Il n'y avait plus d'électricité stable dans le secteur à cause de l'orage, mais Mwamba ne s'en souciait pas : l'application du Système Unifié de Justice & Citoyenneté (SUJC) fonctionnait parfaitement en mode Offline-First. Chaque donnée saisie était stockée localement dans une base chiffrée.
+
+Mwamba s’approcha du coffre-fort mural grand ouvert et vidé. Aucun signe d'effraction n'était visible sur la porte blindée, ni sur le mécanisme du coffre. L'assassin connaissait les lieux et possédait les codes. L'enquêteur sortit son scanner biométrique portatif et isola une empreinte digitale latente sur le cadran. En deux secondes, le processeur convertit l'image en un condensé mathématique. Sans réseau, le système interrogea la base locale. Le verdict tomba, rattaché au Numéro d'Identification Nationale (NIN) : **Dieudonné Kabeya**, l'associé de la victime. Mwamba enregistra le procès-verbal de constatation et scella l'acte d'un clic.
+
+### Chapitre 2 : L'Œil du Procureur
+
+À quelques kilomètres de là, dans son bureau du Parquet de Grande Instance, le procureur **Jérôme Ilunga** fixait ses écrans. Une alerte prioritaire clignotait en rouge sur son tableau de bord. Une micro-connexion internet mobile venait d'être détectée par le micro-serveur de Gombe, déclenchant la synchronisation asynchrone des transactions locales vers le Nœud Central de Kinshasa.
+
+Ilunga ouvrit le dossier portant la référence unique `Case_UUID: 4532-GOM-2026`. En déroulant la fiche de Dieudonné Kabeya, le magistrat analysa les quatre couches de son profil unifié. La couche identité, certifiée par l'ONIP, affichait son portrait civil. La couche fiscale, invisible pour la police mais accessible pour le parquet, révéla une anomalie : Kabeya avait tenté de liquider trois propriétés immobilières auprès de la DGRK à peine quarante-huit heures auparavant. De plus, la couche judiciaire indiquait un litige commercial non résolu avec la victime.
+
+« Il cherche à quitter le territoire national », murmura Ilunga. Le magistrat savait que chaque seconde comptait. Grâce au modèle de contrôle d'accès basé sur les rôles (RBAC), il était le seul habilité à transformer le statut de recherche d'un individu. Il ouvrit le module des mandats, sélectionna l'option "Mandat d'Arrêt Provisoire" et rédigea sa motivation. Pour valider l'ordonnance, Ilunga pressa son pouce contre le lecteur biométrique de son bureau. Le système généra le `Signature_Hash` requis par le Code du numérique, verrouillant l'acte. Dans tout le réseau national, Kabeya passa immédiatement au statut de recherché.
+
+### Chapitre 3 : L'Interception à N'djili
+
+Pendant ce temps, l'atmosphère était étouffante au terminal VIP de l'aéroport international de N'djili. **Dieudonné Kabeya** ajusta nerveusement le col de son veston, son passeport serré entre ses doigts moites. Il était convaincu d'avoir orchestré le crime parfait. Malik était mort, l'argent liquide et les diamants étaient dissimulés au fond de sa mallette, et son vol direct pour Bruxelles décollait dans une demi-heure. Il n'avait laissé aucune trace écrite.
+
+Lorsqu'il se présenta devant le guichet de la police des frontières, l'agent prit son document et saisit son identifiant civil. C'est à cet instant précis que la magie de l'architecture unifiée opéra. L'écran de l'ordinateur se figea avant d'afficher un message d'alerte rouge clignotant, accompagné du mandat d'arrêt électronique signé par le procureur Ilunga. Kabeya sentit le sol se dérober sous ses pieds. Avant même qu'il ne puisse protester, deux agents de la PNC surgirent derrière lui, lui entravèrent les poignets avec des menottes et le traînèrent vers les bureaux de sécurité. La traçabilité numérique venait de terrasser l'impunité.
+
+### Chapitre 4 : La Plume et le Verdict
+
+Deux semaines plus tard, l'ambiance au sein de la salle d'audience principale du Tribunal de Grande Instance de la Gombe était d'une lourdeur insoutenable. Le public s'entassait sur les bancs de bois, suspendu aux moindres détails du procès. Assis derrière son grand pupitre surélevé, le greffier principal **Jean-Paul Mukania** gardait les yeux rivés sur son écran de contrôle, ses doigts survolant le clavier avec la précision d'un métronome.
+
+Mukania pilotait l'audience depuis la barre latérale gauche de son interface SUJC, dans l'onglet "Salle d'Audition". Durant les débats, alors que le procureur Ilunga alignait les preuves extraites du système — l'empreinte digitale latente et le rapport d'audit inaltérable des flux de la DGRK —, Mukania consignait scrupuleusement chaque témoignage. Confronté à la perfection technologique du dossier, Kabeya finit par s'effondrer dans le box, avouant le meurtre les larmes aux yeux.
+
+Le juge président prononça alors une sentence de vingt ans de servitude pénale principale. Le greffier Mukania scella l'acte final, envoyant directement le criminel à Makala...
