@@ -10,6 +10,7 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/5.2/ref/settings/
 """
 
+import os
 from pathlib import Path
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -23,7 +24,13 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = 'django-insecure-e6d!a5i(2+!bjijl^e7i#nf2x@59b3bz!-9#%n9yu7prl=xfze'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+# Par défaut activé (confort en local) ; sur le serveur en ligne, définir la
+# variable d'environnement DJANGO_DEBUG=False (PythonAnywhere : onglet Web →
+# Environment variables) pour désactiver ce mode et, avec lui, l'outil de
+# rechargement automatique ci-dessous qui n'a aucune raison de tourner en
+# production (cf. incident : son endpoint /__reload__/events/ maintient une
+# connexion ouverte 5 minutes, ce qui sature un worker unique).
+DEBUG = os.environ.get('DJANGO_DEBUG', 'True') == 'True'
 
 ALLOWED_HOSTS = ['*']
 
@@ -39,7 +46,6 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'tailwind',
     'theme',
-    'django_browser_reload',
     'dashboard',
     'personnes',
     'sigaj',
@@ -60,8 +66,13 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
-    'django_browser_reload.middleware.BrowserReloadMiddleware',
 ]
+
+if DEBUG:
+    # Outil de confort pour le développement local uniquement (recharge le
+    # navigateur quand un fichier change) — jamais en production.
+    INSTALLED_APPS += ['django_browser_reload']
+    MIDDLEWARE += ['django_browser_reload.middleware.BrowserReloadMiddleware']
 
 ROOT_URLCONF = 'judiciary_solution.urls'
 
