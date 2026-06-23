@@ -175,3 +175,4 @@ static/               Assets statiques (logo, Lucide icons)
    Money) qui met à jour automatiquement le statut d'une amende.
 4. Étudier une architecture multi-base ou multi-service avant de viser un
    déploiement multi-juridiction réel (le mode actuel suppose une base unique).
+# sigaj_projet
